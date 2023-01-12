@@ -1,5 +1,11 @@
 The core function is a hidden `Write-Log` function that is called by all the [proxy functions](#proxy-functions) above.
 Since it's a hidden function, you use [`$PSDefaultParameterValues`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parameters_default_values?view=powershell-5.1) to customize functionality.
+Here's an example of specifying the Log file path and log type globally:
+
+```powershell
+$PSDefaultParameterValues.Add('Write-Log:FilePath', "${env:SystemRoot}\Logs\MyApp.log")
+$PSDefaultParameterValues.Add('Write-Log:LogType', 'Legacy')
+```
 
 # ContinueOnError
 
