@@ -1,24 +1,37 @@
 The *Redstone* Registry is a location in your registry where you can override some settings.
-The default registry key root is: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone`.
-There is one subkey that will populate automatically with information, the [Versions Used](#key--versions-used) key.
+There is one subkey that will populate automatically with information, the [Versions Used](#key-versions-used) key.
 Besides that, this is left for you to override the default settings.
 
-You will want to pay special attention to [Publisher](#key--publisher-vars), [Product](#key--versions-used), and [Organizational Vars](#key--versions-used).
+You will want to pay special attention to [Publisher](#key-publisher-vars), [Product](#key-versions-used), and [Organizational Vars](#key-orgs-used).
 Those can be helpful for you to create overrides in your scripts that use PSRedstone.
 They have no direct bearing on the way the Redstone Class or any PSRedstone functions execute.
 
-## Keys: Org Vars
+**The default registry key root (*RegKeyRoot*) is:**
+- `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone`.
+
+> ℹ: This can be overwritten with [RegistryKeyRoot](#registrykeyroot).
+
+# Keys
+
+These keys will define subkeys under the *RegKeyRoot* key.
+If you've overwritten your *RegKeyRoot* key, just adjust the root key accordingly.
+
+## Org
 
 Organizational (Org) Vars are referring to your organization.
 Use the keys and values here globally across all of your *Redstone* scripts.
 
 Here's an example of defining these, in the default registry key root.
 
-## Key: Product Vars
+## Product
 
-## Key: Publisher Vars
+The `Product` keys are always subkeys of their respective `Publisher`.
+As such, there is no direct way to override the default root key of `Product`.
+However, overwriting the `Publisher` root key will inherently overwrite this one.
 
-## Key: Versions Used
+## Publisher
+
+## Versions Used
 
 The `VersionsUsed` key logs what version of *PSRedstone* was used and when: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone\VersionsUsed`.
 
@@ -33,10 +46,12 @@ Windows Registry Editor Version 5.00
 
 > ℹ: The times ending in `T00:00:00.0000000` were created by [my PSRedstone installer script](https://github.com/VertigoRay/PSRedstone/blob/master/Tools/Remediation.ps1), discussed in [Advanced Start](Advanced-Start).
 
-## Value: RegistryKeyRoot
+# Values
 
-The `RegistryKeyRoot` overrides the main for all other keys.
-This will not change where `VersionsUsed` logs to.
+## RegistryKeyRoot
+
+This overrides the main for **all other keys**.
+However, this *will not change* where `VersionsUsed` logs to.
 
 Here's an example of moving it to a new location:
 
@@ -46,3 +61,35 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone]
 "RegistryKeyRoot"="HKEY_LOCAL_MACHINE\\SOFTWARE\\MyOrg\\Config"
 ```
+
+## RegistryKeyRootOrg
+
+This value sets the [registry key](#org) where the [Org Vars]() are pulled from.
+
+Here's an example of moving it to a new location:
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone]
+"RegistryKeyRootOrg"="HKEY_LOCAL_MACHINE\\SOFTWARE\\MyOrg"
+```
+
+## RegistryKeyRootPublisher
+
+This value sets the registry key where the [Publisher Vars](#publisher) are pulled from.
+Inherently, this will also affect where the [Product Vars](#product) are pulled from.
+
+Here's an example of moving it to a new location:
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone]
+"RegistryKeyRootPublisher"="HKEY_LOCAL_MACHINE\\SOFTWARE\\MyConfig"
+```
+
+This means that if your using *PSRedstone* to install Google Chrome, then your keys will be:
+
+- Publisher Key: `HKEY_LOCAL_MACHINE\SOFTWARE\MyConfig\Google`
+- Product Key: `HKEY_LOCAL_MACHINE\SOFTWARE\MyConfig\Google\Chrome`
