@@ -1,5 +1,4 @@
-This is just meant to make life a little easier for you.
-
+The *Redstone* Registry is a location in your registry where you can override some settings.
 The default registry key root is: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone`.
 There is one subkey that will populate automatically with information, the [Versions Used](#key--versions-used) key.
 Besides that, this is left for you to override the default settings.
