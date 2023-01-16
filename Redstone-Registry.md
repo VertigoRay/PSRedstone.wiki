@@ -33,6 +33,9 @@ The default location of this key, unless it's overwritten by [RegistryKeyRootOrg
 
 - Product Key: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone\Org`
 
+> ℹ: Subkeys are recursed.
+> Any valued with the same name as a subkey will be overwritten and a warning will be logged.
+
 ## Product
 
 The `Product` keys are always subkeys of their respective `Publisher`.
@@ -42,6 +45,9 @@ This means that if you're using *PSRedstone* to install Google Chrome, then your
 
 - Product Key: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone\Publisher\Google\Chrome`
 
+> ℹ: Subkeys are recursed.
+> Any valued with the same name as a subkey will be overwritten and a warning will be logged.
+
 ## Publisher
 
 By default, the `Publisher` keys are subkeys of `RegistryKeyRoot`.
@@ -49,6 +55,8 @@ As such, changing `RegistryKeyRoot` will change `Publisher` unless you also chan
 This means that if you're using *PSRedstone* to install Google Chrome, then your key will be:
 
 - Publisher Key: `HKEY_LOCAL_MACHINE\SOFTWARE\VertigoRay\PSRedstone\Publisher\Google`
+
+> ℹ: Subkeys are not recursed.
 
 ## Versions Used
 
