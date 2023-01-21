@@ -1,0 +1,75 @@
+---
+external help file: PSRedstone-help.xml
+Module Name: PSRedstone
+online version: http://msdn.microsoft.com/en-us/library/aa372909(VS.85).asp
+schema: 2.0.0
+---
+
+# Dismount-RedstoneWim
+
+## SYNOPSIS
+{{ Fill in the Synopsis }}
+
+## SYNTAX
+
+```
+Dismount-RedstoneWim [[-MountPath] <DirectoryInfo>] [-LogFileF <FileInfo>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+{{ Fill in the Description }}
+
+## EXAMPLES
+
+### Example 1
+```powershell
+PS C:\> {{ Add example code here }}
+```
+
+{{ Add example description here }}
+
+## PARAMETERS
+
+### -LogFileF
+{{ Fill LogFileF Description }}
+
+```yaml
+Type: FileInfo
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MountPath
+Path to one or more locations.
+
+```yaml
+Type: DirectoryInfo
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 0
+Default value: None
+Accept pipeline input: True (ByPropertyName, ByValue)
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+### System.IO.DirectoryInfo
+
+## OUTPUTS
+
+### System.Object
+## NOTES
+
+## RELATED LINKS
