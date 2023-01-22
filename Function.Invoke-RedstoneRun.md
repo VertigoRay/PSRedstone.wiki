@@ -59,11 +59,43 @@ $result.Process.ExitCode
 
 ## PARAMETERS
 
+### -ArgumentList
+Specifies parameters or parameter values to use when this cmdlet starts the process.
+
+Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+
+```yaml
+Type: System.String[]
+Parameter Sets: FilePath
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CaptureConsoleOut
+{{ Fill CaptureConsoleOut Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Cmd
 This is the command you wish to run, including arguments, as a single string.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: Cmd
 Aliases:
 
@@ -81,7 +113,7 @@ Enter the name of an executable file or of a document, such as a .txt or .doc fi
 Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: FilePath
 Aliases:
 
@@ -92,46 +124,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ArgumentList
-Specifies parameters or parameter values to use when this cmdlet starts the process.
-
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+### -LogFile
+{{ Fill LogFile Description }}
 
 ```yaml
-Type: String[]
-Parameter Sets: FilePath
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -CaptureConsoleOut
-{{ Fill CaptureConsoleOut Description }}
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -WorkingDirectory
-Specifies the location of the executable file or document that runs in the process.
-The default is the current folder.
-
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
-
-```yaml
-Type: String
+Type: System.IO.FileInfo
 Parameter Sets: (All)
 Aliases:
 
@@ -151,7 +148,7 @@ By default, this cmdlet does generate output.
 Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: (All)
 Aliases:
 
@@ -171,7 +168,7 @@ This parameter suppresses the command prompt or retains the window until the pro
 Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: (All)
 Aliases:
 
@@ -191,7 +188,7 @@ The acceptable values for this parameter are: Normal, Hidden, Minimized, and Max
 Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -202,11 +199,14 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -LogFile
-{{ Fill LogFile Description }}
+### -WorkingDirectory
+Specifies the location of the executable file or document that runs in the process.
+The default is the current folder.
+
+Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
 
 ```yaml
-Type: FileInfo
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -226,9 +226,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### [hashtable]
 ### @{
-###     'Process' = $proc; # The result from Start-Process.
-###     'StdOut'  = $stdout; # This is an array, as returned from `Get-Content`.
-###     'StdErr'  = $stderr; # This is an array, as returned from `Get-Content`.
+### 'Process' = $proc; # The result from Start-Process.
+### 'StdOut'  = $stdout; # This is an array, as returned from `Get-Content`.
+### 'StdErr'  = $stderr; # This is an array, as returned from `Get-Content`.
 ### }
 ## NOTES
 

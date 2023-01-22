@@ -1,44 +1,46 @@
 ---
 external help file: PSRedstone-help.xml
 Module Name: PSRedstone
-online version: https://git.cas.unt.edu/winstall/winstall/wikis/Invoke-RedstoneCmd
+online version: http://psappdeploytoolkit.com
 schema: 2.0.0
 ---
 
-# Invoke-RedstoneForceEmptyDirectory
+# Get-RedstoneRecursiveRegistryKey
 
 ## SYNOPSIS
 
 ## SYNTAX
 
 ```
-Invoke-RedstoneForceEmptyDirectory [-Path] <DirectoryInfo> [<CommonParameters>]
+Get-RedstoneRecursiveRegistryKey [-RegPath] <String> [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-{{ Fill in the Description }}
+Recursively probe registry key's sub-key's and values and output a sorted array.
 
 ## EXAMPLES
 
-### EXAMPLE 1
+### Example 1
+```powershell
+PS C:\> {{ Add example code here }}
 ```
-$MountPath.FullName | Invoke-RedstoneForceEmptyDirectory
-```
+
+{{ Add example description here }}
 
 ## PARAMETERS
 
-### -Path
-Path to one or more locations.
+### -RegPath
+{{ Fill RegPath Description }}
 
 ```yaml
-Type: DirectoryInfo
+Type: System.String
 Parameter Sets: (All)
-Aliases: PSPath
+Aliases:
 
 Required: True
 Position: 1
 Default value: None
-Accept pipeline input: True (ByPropertyName, ByValue)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

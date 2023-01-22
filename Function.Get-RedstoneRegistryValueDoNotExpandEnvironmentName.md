@@ -1,55 +1,55 @@
 ---
 external help file: PSRedstone-help.xml
 Module Name: PSRedstone
-online version: http://msdn.microsoft.com/en-us/library/aa368542(v=vs.85).aspx
-http://psappdeploytoolkit.com
+online version: http://psappdeploytoolkit.com
 schema: 2.0.0
 ---
 
-# Get-RedstoneMsiExitCodeMessage
+# Get-RedstoneRegistryValueDoNotExpandEnvironmentName
 
 ## SYNOPSIS
-Get message for MSI error code
+Get a registry value without expanding environment variables.
 
 ## SYNTAX
 
 ```
-Get-RedstoneMsiExitCodeMessage [-MsiExitCode] <Int32> [[-MsiLog] <String>] [<CommonParameters>]
+Get-RedstoneRegistryValueDoNotExpandEnvironmentName [[-Key] <String>] [[-Value] <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Get message for MSI error code by reading it from msimsg.dll
+{{ Fill in the Description }}
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Get-RedstoneMsiExitCodeMessage -MsiExitCode 1618
+Get-RedstoneRegistryValueDoNotExpandEnvironmentName HKCU:\Thing Foo
 ```
+
+True
 
 ## PARAMETERS
 
-### -MsiExitCode
-{{ Fill MsiExitCode Description }}
+### -Key
+{{ Fill Key Description }}
 
 ```yaml
-Type: Int32
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: 1
-Default value: 0
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -MsiLog
-MSI Log File.
-Parsed if ErrorCode is 1603.
+### -Value
+{{ Fill Value Description }}
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -67,12 +67,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### [bool]
 ## NOTES
-This is an internal script function and should typically not be called directly.
 
 ## RELATED LINKS
-
-[http://msdn.microsoft.com/en-us/library/aa368542(v=vs.85).aspx
-http://psappdeploytoolkit.com](http://msdn.microsoft.com/en-us/library/aa368542(v=vs.85).aspx
-http://psappdeploytoolkit.com)
-

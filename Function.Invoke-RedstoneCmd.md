@@ -31,17 +31,47 @@ Invoke-RedstoneCmd "MKLINK /D Temp C:\Temp"
 
 ## PARAMETERS
 
+### -ANSI
+Applies /A:  Causes the output of internal commands to a pipe or file to be ANSI
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Cmd
 Under normal usage, the string passed in here just gets appended to \`cmd.exe /c \`.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
 Required: True
 Position: 2
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DisableAutoRun
+Applies /D:  Disable execution of AutoRun commands from registry (see below)
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -53,22 +83,7 @@ Applies /K instead of /C, but *why would you want to do this?*
 /K      Carries out the command specified by string but remains
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -StringMod
-Applies /S:  Modifies the treatment of string after /C or /K (run cmd.exe below)
-
-```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -83,7 +98,7 @@ Accept wildcard characters: False
 Applies /Q:  Turns echo off
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -94,26 +109,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DisableAutoRun
-Applies /D:  Disable execution of AutoRun commands from registry (see below)
+### -StringMod
+Applies /S:  Modifies the treatment of string after /C or /K (run cmd.exe below)
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ANSI
-Applies /A:  Causes the output of internal commands to a pipe or file to be ANSI
-
-```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -128,7 +128,7 @@ Accept wildcard characters: False
 Applies /U:  Causes the output of internal commands to a pipe or file to be Unicode
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -148,9 +148,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### [Hashtable] As returned from `Invoke-RedstoneRun`.
 ### @{
-###     'Process' = $proc; # The result from Start-Process; as returned from `Invoke-RedstoneRun`.
-###     'StdOut'  = $stdout;
-###     'StdErr'  = $stderr;
+### 'Process' = $proc; # The result from Start-Process; as returned from `Invoke-RedstoneRun`.
+### 'StdOut'  = $stdout;
+### 'StdErr'  = $stderr;
 ### }
 ## NOTES
 

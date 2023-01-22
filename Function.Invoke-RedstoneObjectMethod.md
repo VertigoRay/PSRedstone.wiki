@@ -47,11 +47,27 @@ $null = Invoke-ObjectMethod -InputObject $ShellApp -MethodName 'Explore' -Parame
 
 ## PARAMETERS
 
+### -ArgumentList
+Argument to pass to the method being executed.
+Allows execution of method without specifying named parameters.
+
+```yaml
+Type: System.Object[]
+Parameter Sets: Positional
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -InputObject
 Specifies an object which has methods that can be invoked.
 
 ```yaml
-Type: Object
+Type: System.Object
 Parameter Sets: (All)
 Aliases:
 
@@ -66,7 +82,7 @@ Accept wildcard characters: False
 Specifies the name of a method to invoke.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -77,28 +93,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ArgumentList
-Argument to pass to the method being executed.
-Allows execution of method without specifying named parameters.
-
-```yaml
-Type: Object[]
-Parameter Sets: Positional
-Aliases:
-
-Required: False
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Parameter
 Argument to pass to the method being executed.
 Allows execution of method by using named parameters.
 
 ```yaml
-Type: Hashtable
+Type: System.Collections.Hashtable
 Parameter Sets: Named
 Aliases:
 

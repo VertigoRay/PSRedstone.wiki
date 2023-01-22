@@ -45,7 +45,7 @@ Assert-RedstoneIsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeIn
 The name of the system mutex.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -63,7 +63,7 @@ A wait time of -1 milliseconds means to wait indefinitely.
 A wait time of zero does not acquire an exclusive lock but instead tests the state of the wait handle and returns immediately.
 
 ```yaml
-Type: Int32
+Type: System.Int32
 Parameter Sets: (All)
 Aliases:
 

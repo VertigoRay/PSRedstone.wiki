@@ -1,7 +1,7 @@
 ---
 external help file: PSRedstone-help.xml
 Module Name: PSRedstone
-online version: http://msdn.microsoft.com/en-us/library/aa372909(VS.85).asp
+online version: http://psappdeploytoolkit.com
 schema: 2.0.0
 ---
 
@@ -34,7 +34,7 @@ PS C:\> {{ Add example code here }}
 {{ Fill Path Description }}
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

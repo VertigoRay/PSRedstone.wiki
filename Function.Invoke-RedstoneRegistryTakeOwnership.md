@@ -1,19 +1,19 @@
 ---
 external help file: PSRedstone-help.xml
 Module Name: PSRedstone
-online version: http://msdn.microsoft.com/en-us/library/aa372909(VS.85).asp
+online version: http://psappdeploytoolkit.com
 schema: 2.0.0
 ---
 
-# Dismount-RedstoneWim
+# Invoke-RedstoneRegistryTakeOwnership
 
 ## SYNOPSIS
-{{ Fill in the Synopsis }}
 
 ## SYNTAX
 
 ```
-Dismount-RedstoneWim [[-MountPath] <DirectoryInfo>] [-LogFileF <FileInfo>] [<CommonParameters>]
+Invoke-RedstoneRegistryTakeOwnership [[-RootKey] <String>] [-Key] <String> [[-Sid] <SecurityIdentifier>]
+ [[-Recurse] <Boolean>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -30,33 +30,63 @@ PS C:\> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -LogFileF
-{{ Fill LogFileF Description }}
+### -Key
+{{ Fill Key Description }}
 
 ```yaml
-Type: FileInfo
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: False
-Position: Named
+Required: True
+Position: 2
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -MountPath
-Path to one or more locations.
+### -Recurse
+{{ Fill Recurse Description }}
 
 ```yaml
-Type: DirectoryInfo
+Type: System.Boolean
 Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 0
+Position: 4
+Default value: True
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RootKey
+{{ Fill RootKey Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
 Default value: None
-Accept pipeline input: True (ByPropertyName, ByValue)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Sid
+{{ Fill Sid Description }}
+
+```yaml
+Type: System.Security.Principal.SecurityIdentifier
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -65,11 +95,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.IO.DirectoryInfo
-
 ## OUTPUTS
 
-### System.Object
 ## NOTES
+Ref: https://stackoverflow.com/a/35843420/17552750
 
 ## RELATED LINKS

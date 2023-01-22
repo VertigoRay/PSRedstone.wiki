@@ -90,7 +90,7 @@ The action to perform.
 Options: Install, Uninstall, Patch, Repair, ActiveSetup.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -101,17 +101,144 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -LogFileF
+When using \[Redstone\], this will be overridden via $PSDefaultParameters.
+Default: $global:Winstall.Settings.Logs.PathF
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: "${env:Temp}\Invoke-RedstoneMsi.{1}.{0}.log"
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -LoggingOptions
+Overrides the default logging options specified in the XML configuration file.
+Default options are: "/log" (aka: "/L*v")
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: /log
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MsiDisplay
+Overrides the default MSI Display Settings.
+Default: $global:Winstall.Settings.Functions.InvokeMSI.Display
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: /qn
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Parameters
+Overrides the default parameters specified in the XML configuration file.
+Install default is: "REBOOT=ReallySuppress /QB!".
+Uninstall default is: "REBOOT=ReallySuppress /QN".
+
+```yaml
+Type: System.String[]
+Parameter Sets: (All)
+Aliases: Arguments
+
+Required: False
+Position: Named
+Default value: @('REBOOT=ReallySuppress')
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PassThru
+Returns ExitCode, StdOut, and StdErr output from the process.
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: True
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Patches
+The name of the patch (msp) file(s) to be applied to the MSI for use with the "Install" action.
+The patch file is expected to be in the same directory as the MSI file.
+
+```yaml
+Type: System.String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Path
 The path to the MSI/MSP file or the product code of the installed MSI.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases: FilePath
 
 Required: True
 Position: 1
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SecureParameters
+Hides all parameters passed to the MSI or MSP file from the toolkit Log file.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipMSIAlreadyInstalledCheck
+Skips the check to determine if the MSI is already installed on the system.
+Default is: $false.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -123,125 +250,13 @@ in that order.
 Multiple transforms can be specified; separated by a comma.
 
 ```yaml
-Type: String[]
+Type: System.String[]
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
 Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Parameters
-Overrides the default parameters specified in the XML configuration file.
-Install default is: "REBOOT=ReallySuppress /QB!".
-Uninstall default is: "REBOOT=ReallySuppress /QN".
-
-```yaml
-Type: String[]
-Parameter Sets: (All)
-Aliases: Arguments
-
-Required: False
-Position: Named
-Default value: @('REBOOT=ReallySuppress')
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -SecureParameters
-Hides all parameters passed to the MSI or MSP file from the toolkit Log file.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Patches
-The name of the patch (msp) file(s) to be applied to the MSI for use with the "Install" action.
-The patch file is expected to be in the same directory as the MSI file.
-
-```yaml
-Type: String[]
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -LoggingOptions
-Overrides the default logging options specified in the XML configuration file.
-Default options are: "/log" (aka: "/L*v")
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: /log
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -WorkingDirectory
-Overrides the working directory.
-The working directory is set to the location of the MSI file.
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: $PWD.Path
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -SkipMSIAlreadyInstalledCheck
-Skips the check to determine if the MSI is already installed on the system.
-Default is: $false.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -MsiDisplay
-Overrides the default MSI Display Settings.
-Default: $global:Winstall.Settings.Functions.InvokeMSI.Display
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: /qn
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -250,7 +265,7 @@ Accept wildcard characters: False
 {{ Fill WindowStyle Description }}
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -261,33 +276,18 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -PassThru
-Returns ExitCode, StdOut, and StdErr output from the process.
+### -WorkingDirectory
+Overrides the working directory.
+The working directory is set to the location of the MSI file.
 
 ```yaml
-Type: Boolean
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: True
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -LogFileF
-When using \[Redstone\], this will be overridden via $PSDefaultParameters.
-Default: $global:Winstall.Settings.Logs.PathF
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: "${env:Temp}\Invoke-RedstoneMsi.{1}.{0}.log"
+Default value: $PWD.Path
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

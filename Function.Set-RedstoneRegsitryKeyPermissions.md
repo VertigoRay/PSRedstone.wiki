@@ -30,26 +30,11 @@ PS C:\> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -RootKey
-{{ Fill RootKey Description }}
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Key
 {{ Fill Key Description }}
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -60,26 +45,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Sid
-{{ Fill Sid Description }}
-
-```yaml
-Type: SecurityIdentifier
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Recurse
 {{ Fill Recurse Description }}
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: (All)
 Aliases:
 
@@ -94,13 +64,43 @@ Accept wildcard characters: False
 {{ Fill RecurseLevel Description }}
 
 ```yaml
-Type: Int32
+Type: System.Int32
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: 5
 Default value: 0
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RootKey
+{{ Fill RootKey Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Sid
+{{ Fill Sid Description }}
+
+```yaml
+Type: System.Security.Principal.SecurityIdentifier
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

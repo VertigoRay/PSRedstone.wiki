@@ -42,71 +42,6 @@ PS C:\> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -SettingsJson
-Type: \[string\]
-Path to the settings.json file.
-
-```yaml
-Type: FileInfo
-Parameter Sets: SettingsJson
-Aliases:
-
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Publisher
-Type: \[string\]
-Name of the publisher, like "Mozilla".
-
-```yaml
-Type: String
-Parameter Sets: ManuallyDefined
-Aliases:
-
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Product
-Type: \[string\]
-Name of the product, like "Firefox ESR".
-
-```yaml
-Type: String
-Parameter Sets: ManuallyDefined
-Aliases:
-
-Required: True
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Version
-Type: \[string\]
-Version of the product, like "108.0.1".
-This was deliberatly not cast as a \[version\] to allow handling of non-semantic versioning.
-
-```yaml
-Type: String
-Parameter Sets: ManuallyDefined
-Aliases:
-
-Required: True
-Position: 4
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Action
 Type: \[string\]
 Action that is being taken.
@@ -120,12 +55,77 @@ The log file name will be: Mozilla Firefox ESR 108.0.1 Install.log
 If you don't specify an action, the action will be taken from the name of the script your calling this function from.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: ManuallyDefined
 Aliases:
 
 Required: True
 Position: 5
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Product
+Type: \[string\]
+Name of the product, like "Firefox ESR".
+
+```yaml
+Type: System.String
+Parameter Sets: ManuallyDefined
+Aliases:
+
+Required: True
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Publisher
+Type: \[string\]
+Name of the publisher, like "Mozilla".
+
+```yaml
+Type: System.String
+Parameter Sets: ManuallyDefined
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SettingsJson
+Type: \[string\]
+Path to the settings.json file.
+
+```yaml
+Type: System.IO.FileInfo
+Parameter Sets: SettingsJson
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Version
+Type: \[string\]
+Version of the product, like "108.0.1".
+This was deliberatly not cast as a \[version\] to allow handling of non-semantic versioning.
+
+```yaml
+Type: System.String
+Parameter Sets: ManuallyDefined
+Aliases:
+
+Required: True
+Position: 4
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -139,8 +139,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### System.Array with two Values:
-###     1. Redstone. The Redstone class
-###     2. PSObject. The results of parsing the provided settings.json file. Null if parameters supplied.
+### 1. Redstone. The Redstone class
+### 2. PSObject. The results of parsing the provided settings.json file. Null if parameters supplied.
 ## NOTES
 - Allows access to the Redstone class without having to use \`Using Module Redstone\`.
     - Ref: https://stephanevg.github.io/powershell/class/module/DATA-How-To-Write-powershell-Modules-with-classes/

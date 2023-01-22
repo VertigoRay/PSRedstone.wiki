@@ -35,7 +35,7 @@ PS C:\> {{ Add example code here }}
 {{ Fill ImageIndex Description }}
 
 ```yaml
-Type: Int32
+Type: System.Int32
 Parameter Sets: (All)
 Aliases:
 
@@ -50,7 +50,7 @@ Accept wildcard characters: False
 Path to one or more locations.
 
 ```yaml
-Type: FileInfo
+Type: System.IO.FileInfo
 Parameter Sets: (All)
 Aliases: PSPath
 
@@ -65,7 +65,7 @@ Accept wildcard characters: False
 {{ Fill LogFileF Description }}
 
 ```yaml
-Type: FileInfo
+Type: System.IO.FileInfo
 Parameter Sets: (All)
 Aliases:
 
@@ -80,7 +80,7 @@ Accept wildcard characters: False
 Path to one or more locations.
 
 ```yaml
-Type: DirectoryInfo
+Type: System.IO.DirectoryInfo
 Parameter Sets: (All)
 Aliases:
 

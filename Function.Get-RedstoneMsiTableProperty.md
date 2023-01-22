@@ -56,12 +56,44 @@ Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInforma
 
 ## PARAMETERS
 
+### -ContinueOnError
+Continue if an error is encountered.
+Default is: $true.
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: True
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GetSummaryInformation
+Retrieves the Summary Information for the Windows Installer database.
+Summary Information property descriptions: https://msdn.microsoft.com/en-us/library/aa372049(v=vs.85).aspx
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: SummaryInfo
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Path
 The fully qualified path to an database file.
 Supports .msi and .msp files.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -72,27 +104,12 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -TransformPath
-The fully qualified path to a list of MST file(s) which should be applied to the MSI file.
-
-```yaml
-Type: String[]
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Table
 The name of the the MSI table from which all of the properties must be retrieved.
 Default is: 'Property'.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: TableInfo
 Aliases:
 
@@ -108,7 +125,7 @@ Specify the table column number which contains the name of the properties.
 Default is: 1 for MSIs and 2 for MSPs.
 
 ```yaml
-Type: Int32
+Type: System.Int32
 Parameter Sets: TableInfo
 Aliases:
 
@@ -124,7 +141,7 @@ Specify the table column number which contains the value of the properties.
 Default is: 2 for MSIs and 3 for MSPs.
 
 ```yaml
-Type: Int32
+Type: System.Int32
 Parameter Sets: TableInfo
 Aliases:
 
@@ -135,34 +152,17 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -GetSummaryInformation
-Retrieves the Summary Information for the Windows Installer database.
-Summary Information property descriptions: https://msdn.microsoft.com/en-us/library/aa372049(v=vs.85).aspx
+### -TransformPath
+The fully qualified path to a list of MST file(s) which should be applied to the MSI file.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: SummaryInfo
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -ContinueOnError
-Continue if an error is encountered.
-Default is: $true.
-
-```yaml
-Type: Boolean
+Type: System.String[]
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: True
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

@@ -33,7 +33,7 @@ PS C:\> {{ Add example code here }}
 {{ Fill ErrorCode Description }}
 
 ```yaml
-Type: Win32Exception
+Type: System.ComponentModel.Win32Exception
 Parameter Sets: (All)
 Aliases:
 
@@ -48,7 +48,7 @@ Accept wildcard characters: False
 {{ Fill MECM Description }}
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
