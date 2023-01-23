@@ -1,3 +1,6 @@
+This article updated for this version of PSRedstone.
+To see previous versions review the [history](Functions/_history).
+
 ﻿- [Assert-RedstoneIsElevated](#assert-redstoneiselevated)
 - [Assert-RedstoneIsMutexAvailable](#assert-redstoneismutexavailable)
 - [Assert-RedstoneIsNonInteractiveShell](#assert-redstoneisnoninteractiveshell)
