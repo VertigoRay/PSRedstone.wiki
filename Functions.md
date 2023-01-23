@@ -1,6 +1,22 @@
-﻿# Assert-RedstoneIsElevated
+﻿- [Assert-RedstoneIsElevated](#assert-redstoneiselevated)
+- [Assert-RedstoneIsMutexAvailable](#assert-redstoneismutexavailable)
+- [Assert-RedstoneIsNonInteractiveShell](#assert-redstoneisnoninteractiveshell)
+- [Dismount-RedstoneWim](#dismount-redstonewim)
+- [Get-RedstoneInstalledApplication](#get-redstoneinstalledapplication)
+- [Get-RedstoneMsiExitCodeMessage](#get-redstonemsiexitcodemessage)
+- [Get-RedstoneRecursiveRegistryKey](#get-redstonerecursiveregistrykey)
+- [Get-RedstoneRegistryValueDoNotExpandEnvironmentName](#get-redstoneregistryvaluedonotexpandenvironmentname)
+- [Get-RedstoneRegistryValueOrDefault](#get-redstoneregistryvalueordefault)
+- [Invoke-RedstoneCmd](#invoke-redstonecmd)
+- [Invoke-RedstoneDownload](#invoke-redstonedownload)
+- [Invoke-RedstoneForceEmptyDirectory](#invoke-redstoneforceemptydirectory)
+- [Invoke-RedstoneMSI](#invoke-redstonemsi)
+- [Invoke-RedstoneRun](#invoke-redstonerun)
+- [Mount-RedstoneWim](#mount-redstonewim)
+- [New-Redstone](#new-redstone)
+- [New-RedstoneWim](#new-redstonewim)
+# Assert-RedstoneIsElevated
 
-## SYNOPSIS
 Is the current process elevated (running as administrator)?
 
 ## SYNTAX
@@ -36,7 +52,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Assert-RedstoneIsMutexAvailable
 
-## SYNOPSIS
 Wait, up to a timeout value, to check if current thread is able to acquire an exclusive lock on a system mutex.
 
 ## SYNTAX
@@ -121,7 +136,6 @@ http://psappdeploytoolkit.com)
 
 # Assert-RedstoneIsNonInteractiveShell
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
@@ -156,7 +170,6 @@ PS C:\> {{ Add example code here }}
 ## RELATED LINKS
 # Dismount-RedstoneWim
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
@@ -224,7 +237,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Get-RedstoneInstalledApplication
 
-## SYNOPSIS
 Retrieves information about installed applications.
 
 ## SYNTAX
@@ -364,7 +376,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 # Get-RedstoneMsiExitCodeMessage
 
-## SYNOPSIS
 Get message for MSI error code
 
 ## SYNTAX
@@ -434,7 +445,6 @@ http://psappdeploytoolkit.com)
 
 # Get-RedstoneRecursiveRegistryKey
 
-## SYNOPSIS
 
 ## SYNTAX
 
@@ -483,7 +493,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Get-RedstoneRegistryValueDoNotExpandEnvironmentName
 
-## SYNOPSIS
 Get a registry value without expanding environment variables.
 
 ## SYNTAX
@@ -549,7 +558,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Get-RedstoneRegistryValueOrDefault
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
@@ -678,7 +686,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Invoke-RedstoneCmd
 
-## SYNOPSIS
 Runs the given command in ComSpec (aka: Command Prompt).
 
 ## SYNTAX
@@ -817,12 +824,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### [Hashtable] As returned from `Invoke-RedstoneRun`.
-### @{
-###     'Process' = $proc; # The result from Start-Process; as returned from `Invoke-RedstoneRun`.
-###     'StdOut'  = $stdout;
-###     'StdErr'  = $stderr;
-### }
+[Hashtable]
+
 ## NOTES
 
 ## RELATED LINKS
@@ -831,7 +834,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 # Invoke-RedstoneDownload
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
@@ -930,7 +932,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Invoke-RedstoneForceEmptyDirectory
 
-## SYNOPSIS
 
 ## SYNTAX
 
@@ -977,7 +978,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # Invoke-RedstoneMSI
 
-## SYNOPSIS
 Executes msiexec.exe to perform the following actions for MSI & MSP files and MSI product codes: install, uninstall, patch, repair, active setup.
 
 ## SYNTAX
@@ -1277,7 +1277,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 # Invoke-RedstoneRun
 
-## SYNOPSIS
 Runs the given command.
 
 ## SYNTAX
@@ -1492,7 +1491,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 # Mount-RedstoneWim
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
@@ -1593,7 +1591,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # New-Redstone
 
-## SYNOPSIS
 Create a RedStone Class.
 
 ## SYNTAX
@@ -1734,7 +1731,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 # New-RedstoneWim
 
-## SYNOPSIS
 {{ Fill in the Synopsis }}
 
 ## SYNTAX
