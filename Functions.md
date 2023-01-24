@@ -1,6 +1,8 @@
-![PSRedstone](https://tinyurl.com/2p8xny2m) `v2023.1.20.188` functionality is covered in this article.
-This article has been automatically updated with [playPS](https://github.com/PowerShell/platyPS).
-To see previous versions review the [history](Functions/_history).
+﻿PSRedstone `2023.1.24.631` functions are fully documented in this article.
+This article has been made availble for your convenience and for easy searching.
+The same information is availble using the [`Get-Help`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help) function in PowerShell.
+The sections of this document have been automatically generated with [platyPS](https://github.com/PowerShell/platyPS) and glued together into a single document.
+To review documentation for a previous version of *PSRedstone*, [review the history](Functions/_history).
 
 **Table of Contents:**
 
@@ -8,19 +10,30 @@ To see previous versions review the [history](Functions/_history).
 - [Assert-RedstoneIsMutexAvailable](#assert-redstoneismutexavailable)
 - [Assert-RedstoneIsNonInteractiveShell](#assert-redstoneisnoninteractiveshell)
 - [Dismount-RedstoneWim](#dismount-redstonewim)
+- [Get-RedstoneExeFileInfo](#get-redstoneexefileinfo)
 - [Get-RedstoneInstalledApplication](#get-redstoneinstalledapplication)
 - [Get-RedstoneMsiExitCodeMessage](#get-redstonemsiexitcodemessage)
+- [Get-RedstoneMsiTableProperty](#get-redstonemsitableproperty)
 - [Get-RedstoneRecursiveRegistryKey](#get-redstonerecursiveregistrykey)
 - [Get-RedstoneRegistryValueDoNotExpandEnvironmentName](#get-redstoneregistryvaluedonotexpandenvironmentname)
 - [Get-RedstoneRegistryValueOrDefault](#get-redstoneregistryvalueordefault)
+- [Get-RedstoneTranslatedErrorCode](#get-redstonetranslatederrorcode)
 - [Invoke-RedstoneCmd](#invoke-redstonecmd)
 - [Invoke-RedstoneDownload](#invoke-redstonedownload)
+- [Invoke-RedstoneElevateCurrentProcess](#invoke-redstoneelevatecurrentprocess)
 - [Invoke-RedstoneForceEmptyDirectory](#invoke-redstoneforceemptydirectory)
 - [Invoke-RedstoneMSI](#invoke-redstonemsi)
+- [Invoke-RedstoneObjectMethod](#invoke-redstoneobjectmethod)
+- [Invoke-RedstoneRegistryTakeOwnership](#invoke-redstoneregistrytakeownership)
 - [Invoke-RedstoneRun](#invoke-redstonerun)
 - [Mount-RedstoneWim](#mount-redstonewim)
 - [New-Redstone](#new-redstone)
 - [New-RedstoneWim](#new-redstonewim)
+- [Set-RedstoneRegsitryKeyPermissions](#set-redstoneregsitrykeypermissions)
+
+
+***
+
 # Assert-RedstoneIsElevated
 
 Is the current process elevated (running as administrator)?
@@ -41,7 +54,7 @@ Assert-RedstoneIsElevated [<CommonParameters>]
 Assert-RedstoneIsElevated
 ```
 
-True
+Returns `$true` if you're  running as an administrator.
 
 ## PARAMETERS
 
@@ -56,6 +69,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneiselevated](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneiselevated)
+
+
+***
+
 # Assert-RedstoneIsMutexAvailable
 
 Wait, up to a timeout value, to check if current thread is able to acquire an exclusive lock on a system mutex.
@@ -70,6 +89,7 @@ Assert-RedstoneIsMutexAvailable [-MutexName] <String> [[-MutexWaitTimeInMillisec
 ## DESCRIPTION
 A mutex can be used to serialize applications and prevent multiple instances from being opened at the same time.
 Wait, up to a timeout (default is 1 millisecond), for the mutex to become available for an exclusive lock.
+This is an internal script function and should typically not be called directly.
 
 ## EXAMPLES
 
@@ -132,48 +152,65 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.Boolean
 ## NOTES
-This is an internal script function and should typically not be called directly.
+Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
+Copyright (C) 2023 - Raymond Piller (VertigoRay)
+
+- [_MSIExecute Mutex](https://learn.microsoft.com/en-us/windows/win32/msi/-msiexecute-mutex)
 
 ## RELATED LINKS
 
-[http://msdn.microsoft.com/en-us/library/aa372909(VS.85).asp
-http://psappdeploytoolkit.com](http://msdn.microsoft.com/en-us/library/aa372909(VS.85).asp
-http://psappdeploytoolkit.com)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-redstoneismutexavailable](https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-redstoneismutexavailable)
+
+
+***
 
 # Assert-RedstoneIsNonInteractiveShell
 
-{{ Fill in the Synopsis }}
+Is the current process running in a non-interactive shell?
 
 ## SYNTAX
 
 ```
-Assert-RedstoneIsNonInteractiveShell
+Assert-RedstoneIsNonInteractiveShell [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-{{ Fill in the Description }}
+There are two ways to determine if the current process is in a non-interactive shell:
+
+- See if the user environment is makred as interactive.
+- See if powershell was launced with the -NonInteractive
 
 ## EXAMPLES
 
-### Example 1
-```powershell
-PS C:\> {{ Add example code here }}
+### EXAMPLE 1
+```
+Assert-RedstoneIsNonInteractiveShell
 ```
 
-{{ Add example description here }}
+If you're typing this into PowerShell, you should see `$false`.
 
 ## PARAMETERS
 
-## INPUTS
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
-### None
+## INPUTS
 
 ## OUTPUTS
 
-### System.Object
+### System.Boolean
 ## NOTES
+- [Powershell test for noninteractive mode](https://stackoverflow.com/a/34098997/615422)
+- [Environment.UserInteractive Property](https://learn.microsoft.com/en-us/dotnet/api/system.environment.userinteractive)
+- [About PowerShell.exe: NonInteractive](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1#-noninteractive)
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneisnoninteractiveshell](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneisnoninteractiveshell)
+
+
+***
+
 # Dismount-RedstoneWim
 
 {{ Fill in the Synopsis }}
@@ -241,15 +278,108 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+***
+
+# Get-RedstoneExeFileInfo
+
+Attempt to find the EXE in the provided Path.
+
+## SYNTAX
+
+```
+Get-RedstoneExeFileInfo [-Path] <String> [<CommonParameters>]
+```
+
+## DESCRIPTION
+This functions will go through three steps to find the provided EXE:
+
+- Determine if you provided the full path to the EXE or if it's in the current directory.
+- Determine if it can be found under any path in $env:PATH.
+- Determine if the locations was registered in the registry.
+
+If one of these is true, it'll stop looking and return the `IO.FileInfo` of the EXE.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Get-RedstoneExeFileInfo 'notepad.exe'
+```
+
+### EXAMPLE 2
+```
+Get-RedstoneExeFileInfo 'chrome.exe'
+```
+
+## PARAMETERS
+
+### -Path
+Name of the EXE to search for.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+### [IO.FileInfo]
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneexefileinfo](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneexefileinfo)
+
+
+***
+
 # Get-RedstoneInstalledApplication
 
 Retrieves information about installed applications.
 
 ## SYNTAX
 
+### Like (Default)
 ```
-Get-RedstoneInstalledApplication [[-Name] <String[]>] [-Exact] [-WildCard] [[-ProductCode] <String>]
- [-IncludeUpdatesAndHotfixes] [[-UninstallRegKeys] <String[]>] [<CommonParameters>]
+Get-RedstoneInstalledApplication [[-Name] <String[]>] [-CaseSensitive] [-WildCard] [-IncludeUpdatesAndHotfixes]
+ [-UninstallRegKeys <String[]>] [<CommonParameters>]
+```
+
+### Regex
+```
+Get-RedstoneInstalledApplication [[-Name] <String[]>] [-CaseSensitive] [-RegEx] [-IncludeUpdatesAndHotfixes]
+ [-UninstallRegKeys <String[]>] [<CommonParameters>]
+```
+
+### Exact
+```
+Get-RedstoneInstalledApplication [[-Name] <String[]>] [-CaseSensitive] [-Exact] [-IncludeUpdatesAndHotfixes]
+ [-UninstallRegKeys <String[]>] [<CommonParameters>]
+```
+
+### Eq
+```
+Get-RedstoneInstalledApplication [[-Name] <String[]>] [-CaseSensitive] [-IncludeUpdatesAndHotfixes]
+ [-UninstallRegKeys <String[]>] [<CommonParameters>]
+```
+
+### Productcode
+```
+Get-RedstoneInstalledApplication [-ProductCode <String>] [-IncludeUpdatesAndHotfixes]
+ [-UninstallRegKeys <String[]>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -277,12 +407,27 @@ Performs a regex match on the application display name by default.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: (All)
+Parameter Sets: Like, Regex, Exact, Eq
 Aliases:
 
 Required: False
 Position: 1
-Default value: None
+Default value: *
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CaseSensitive
+{{ Fill CaseSensitive Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: Like, Regex, Exact, Eq
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -292,7 +437,7 @@ Specifies that the named application must be matched using the exact name.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: Exact
 Aliases:
 
 Required: False
@@ -307,7 +452,22 @@ Specifies that the named application must be matched using a wildcard search.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: Like
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RegEx
+{{ Fill RegEx Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: Regex
 Aliases:
 
 Required: False
@@ -322,11 +482,11 @@ The product code of the application to retrieve information for.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
+Parameter Sets: Productcode
 Aliases:
 
 Required: False
-Position: 2
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -348,7 +508,7 @@ Accept wildcard characters: False
 ```
 
 ### -UninstallRegKeys
-Default: \`$global:Redstone.Settings.Functions.Get-InstalledApplication.UninstallRegKeys\`
+Default: `$global:Redstone.Settings.Functions.Get-InstalledApplication.UninstallRegKeys`
 
 Private Parameter; used for debug overrides.
 
@@ -358,7 +518,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 3
+Position: Named
 Default value: @(
             'HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
             'HKLM:SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall'
@@ -374,11 +534,15 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### [hashtable[]]
 ## NOTES
 
 ## RELATED LINKS
 
-[http://psappdeploytoolkit.com](http://psappdeploytoolkit.com)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneinstalledapplication](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneinstalledapplication)
+
+
+***
 
 # Get-RedstoneMsiExitCodeMessage
 
@@ -442,12 +606,198 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## NOTES
 This is an internal script function and should typically not be called directly.
+- https://learn.microsoft.com/en-us/previous-versions//aa368542(v=vs.85)
+
+Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
+Copyright (C) 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[http://msdn.microsoft.com/en-us/library/aa368542(v=vs.85).aspx
-http://psappdeploytoolkit.com](http://msdn.microsoft.com/en-us/library/aa368542(v=vs.85).aspx
-http://psappdeploytoolkit.com)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsiexitcodemessage](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsiexitcodemessage)
+
+
+***
+
+# Get-RedstoneMsiTableProperty
+
+Get all of the properties from a Windows Installer database table or the Summary Information stream and return as a custom object.
+
+## SYNTAX
+
+### TableInfo (Default)
+```
+Get-RedstoneMsiTableProperty [-Path] <String> [-TransformPath <String[]>] [-Table <String>]
+ [-TablePropertyNameColumnNum <Int32>] [-TablePropertyValueColumnNum <Int32>] [-ContinueOnError <Boolean>]
+ [<CommonParameters>]
+```
+
+### SummaryInfo
+```
+Get-RedstoneMsiTableProperty [-Path] <String> [-TransformPath <String[]>] [-GetSummaryInformation]
+ [-ContinueOnError <Boolean>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+Use the Windows Installer object to read all of the properties from a Windows Installer database table or the Summary Information stream.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+# Retrieve all of the properties from the default 'Property' table.
+```
+
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
+
+### EXAMPLE 2
+```
+# Retrieve all of the properties from the 'Property' table and then pipe to Select-Object to select the ProductCode property.
+```
+
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
+
+### EXAMPLE 3
+```
+# Retrieves the Summary Information for the Windows Installer database.
+```
+
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
+Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
+
+## PARAMETERS
+
+### -Path
+The fully qualified path to an database file.
+Supports .msi and .msp files.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TransformPath
+The fully qualified path to a list of MST file(s) which should be applied to the MSI file.
+
+```yaml
+Type: System.String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Table
+The name of the the MSI table from which all of the properties must be retrieved.
+Default is: 'Property'.
+
+```yaml
+Type: System.String
+Parameter Sets: TableInfo
+Aliases:
+
+Required: False
+Position: Named
+Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 'Property' } Else { 'MsiPatchMetadata' })
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TablePropertyNameColumnNum
+Specify the table column number which contains the name of the properties.
+Default is: 1 for MSIs and 2 for MSPs.
+
+```yaml
+Type: System.Int32
+Parameter Sets: TableInfo
+Aliases:
+
+Required: False
+Position: Named
+Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 1 } Else { 2 })
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TablePropertyValueColumnNum
+Specify the table column number which contains the value of the properties.
+Default is: 2 for MSIs and 3 for MSPs.
+
+```yaml
+Type: System.Int32
+Parameter Sets: TableInfo
+Aliases:
+
+Required: False
+Position: Named
+Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 2 } Else { 3 })
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GetSummaryInformation
+Retrieves the Summary Information for the Windows Installer database.
+Summary Information property descriptions: https://msdn.microsoft.com/en-us/library/aa372049(v=vs.85).aspx
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: SummaryInfo
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ContinueOnError
+Continue if an error is encountered.
+Default is: $true.
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: True
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+This is an internal script function and should typically not be called directly.
+
+Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
+Copyright (C) 2023 - Raymond Piller (VertigoRay)
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsitableproperty](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsitableproperty)
+
+
+***
 
 # Get-RedstoneRecursiveRegistryKey
 
@@ -497,6 +847,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonerecursiveregistrykey](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonerecursiveregistrykey)
+
+
+***
+
 # Get-RedstoneRegistryValueDoNotExpandEnvironmentName
 
 Get a registry value without expanding environment variables.
@@ -562,9 +918,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvaluedonotexpandenvironmentname](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvaluedonotexpandenvironmentname)
+
+
+***
+
 # Get-RedstoneRegistryValueOrDefault
 
-{{ Fill in the Synopsis }}
 
 ## SYNTAX
 
@@ -587,11 +948,26 @@ PS C:\> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -DefaultData
-{{ Fill DefaultData Description }}
+### -RegistryKey
+{{ Fill RegistryKey Description }}
 
 ```yaml
-Type: System.Object
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RegistryValue
+{{ Fill RegistryValue Description }}
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -602,46 +978,16 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DoNotExpand
-Do Not Expand Environment Variables.
+### -DefaultData
+{{ Fill DefaultData Description }}
 
 ```yaml
-Type: System.Management.Automation.SwitchParameter
+Type: System.Object
 Parameter Sets: (All)
 Aliases:
 
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -OnlyUseDefaultSettings
-For development.
-
-```yaml
-Type: System.Boolean
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -RegistryKey
-{{ Fill RegistryKey Description }}
-
-```yaml
-Type: System.String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 0
+Required: True
+Position: 3
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -662,11 +1008,80 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -RegistryValue
-{{ Fill RegistryValue Description }}
+### -DoNotExpand
+Do Not Expand Environment Variables.
 
 ```yaml
-Type: System.String
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OnlyUseDefaultSettings
+For development.
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvalueordefault](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvalueordefault)
+
+
+***
+
+# Get-RedstoneTranslatedErrorCode
+
+
+## SYNTAX
+
+```
+Get-RedstoneTranslatedErrorCode [-ErrorCode] <Win32Exception> [-MECM] [<CommonParameters>]
+```
+
+## DESCRIPTION
+{{ Fill in the Description }}
+
+## EXAMPLES
+
+### Example 1
+```powershell
+PS C:\> {{ Add example code here }}
+```
+
+{{ Add example description here }}
+
+## PARAMETERS
+
+### -ErrorCode
+{{ Fill ErrorCode Description }}
+
+```yaml
+Type: System.ComponentModel.Win32Exception
 Parameter Sets: (All)
 Aliases:
 
@@ -677,19 +1092,38 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -MECM
+{{ Fill MECM Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
-### None
-
 ## OUTPUTS
 
-### System.Object
 ## NOTES
+https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.win32exception
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonetranslatederrorcode](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonetranslatederrorcode)
+
+
+***
+
 # Invoke-RedstoneCmd
 
 Runs the given command in ComSpec (aka: Command Prompt).
@@ -702,9 +1136,9 @@ Invoke-RedstoneCmd [-Cmd] <String> [-KeepOpen] [-StringMod] [-Quiet] [-DisableAu
 ```
 
 ## DESCRIPTION
-This just runs a command in ComSpec by passing it to \`Invoke-RedstoneRun\`.
+This just runs a command in ComSpec by passing it to `Invoke-RedstoneRun`.
 
-If you don't *need* ComSpec to run the command, it's normally best to just use \`Invoke-RedstoneRun\`.
+If you don't *need* ComSpec to run the command, it's normally best to just use `Invoke-RedstoneRun`.
 
 ## EXAMPLES
 
@@ -716,7 +1150,7 @@ Invoke-RedstoneCmd "MKLINK /D Temp C:\Temp"
 ## PARAMETERS
 
 ### -Cmd
-Under normal usage, the string passed in here just gets appended to \`cmd.exe /c \`.
+Under normal usage, the string passed in here just gets appended to `cmd.exe /c `.
 
 ```yaml
 Type: System.String
@@ -840,17 +1274,145 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## RELATED LINKS
 
-[https://git.cas.unt.edu/winstall/winstall/wikis/Invoke-RedstoneCmd](https://git.cas.unt.edu/winstall/winstall/wikis/Invoke-RedstoneCmd)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonecmd](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonecmd)
+
+
+***
 
 # Invoke-RedstoneDownload
 
-{{ Fill in the Synopsis }}
+Download a file and validate the checksum.
+
+## SYNTAX
+
+### OutFile (Default)
+```
+Invoke-RedstoneDownload [-Uri] <Uri> -OutFile <FileInfo> [-Checksum <String>] [<CommonParameters>]
+```
+
+### OutFolder
+```
+Invoke-RedstoneDownload [-Uri] <Uri> -OutFolder <DirectoryInfo> [-Checksum <String>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+Download a file; use a few methods based on performance preference testing:
+
+- `Start-BitsTransfer`
+- `Net.WebClient`
+- `Invoke-WebRequest`
+
+If the first one fails, the next one will be tried.
+Target directory will be automatically created.
+A checksum will be validated if it is supplied.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFile (Join-Path $env:Temp 'VMware-Horizon-Client-2212-8.8.0-21079405.exe')
+```
+
+### EXAMPLE 2
+```
+Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp
+```
+
+### EXAMPLE 3
+```
+Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp -Checksum 'sha256:a0bac35619328f5f9aa56508572f343f7a388286768b31ab95377c37b052e5ac'
+```
+
+## PARAMETERS
+
+### -Uri
+Uri to the File to be downloaded.
+
+```yaml
+Type: System.Uri
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OutFile
+The full path of the file to be downloaded.
+
+```yaml
+Type: System.IO.FileInfo
+Parameter Sets: OutFile
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OutFolder
+Folder where you want the file to go.
+If this is specified, the file name is derived from the last segment of the Uri parameter.
+
+```yaml
+Type: System.IO.DirectoryInfo
+Parameter Sets: OutFolder
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Checksum
+A string containing the Algorithm and the Hash separated by a colon.
+For example: "SHA256:AA24A85644ECCCAD7098327899A3C827A6BE2AE1474C7958C1500DCD55EE66D8"
+
+The algorithm should be a valid algorithm recognized by `Get-FileHash`.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonedownload](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonedownload)
+
+
+***
+
+# Invoke-RedstoneElevateCurrentProcess
+
+Get SeTakeOwnership, SeBackup and SeRestore privileges before executes next lines, script needs Admin privilege
 
 ## SYNTAX
 
 ```
-Invoke-RedstoneDownload [-Uri] <Uri> [[-OutFile] <FileInfo>] [[-OutFolder] <DirectoryInfo>]
- [[-Checksum] <Hashtable>] [<CommonParameters>]
+Invoke-RedstoneElevateCurrentProcess [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -867,79 +1429,23 @@ PS C:\> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -Checksum
-{{ Fill Checksum Description }}
-
-```yaml
-Type: System.Collections.Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -OutFile
-{{ Fill OutFile Description }}
-
-```yaml
-Type: System.IO.FileInfo
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -OutFolder
-{{ Fill OutFolder Description }}
-
-```yaml
-Type: System.IO.DirectoryInfo
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Uri
-{{ Fill Uri Description }}
-
-```yaml
-Type: System.Uri
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 0
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
-### None
-
 ## OUTPUTS
 
-### System.Object
 ## NOTES
+Ref: https://stackoverflow.com/a/35843420/17552750
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneelevatecurrentprocess](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneelevatecurrentprocess)
+
+
+***
+
 # Invoke-RedstoneForceEmptyDirectory
 
 
@@ -986,6 +1492,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneforceemptydirectory](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneforceemptydirectory)
+
+
+***
+
 # Invoke-RedstoneMSI
 
 Executes msiexec.exe to perform the following actions for MSI & MSP files and MSI product codes: install, uninstall, patch, repair, active setup.
@@ -995,7 +1507,7 @@ Executes msiexec.exe to perform the following actions for MSI & MSP files and MS
 ```
 Invoke-RedstoneMSI [-Action <String>] [-Path] <String> [-Transforms <String[]>] [-Parameters <String[]>]
  [-SecureParameters] [-Patches <String[]>] [-LoggingOptions <String>] [-WorkingDirectory <String>]
- [-SkipMSIAlreadyInstalledCheck] [-MsiDisplay <String>] [-WindowStyle <String>] [-PassThru]
+ [-SkipMSIAlreadyInstalledCheck] [-MsiDisplay <String>] [-WindowStyle <String>] [-PassThru <Boolean>]
  [-LogFileF <String>] [<CommonParameters>]
 ```
 
@@ -1014,7 +1526,7 @@ Expects transform files to be in the same directory as the MSI file.
 # Installs an MSI
 ```
 
-Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi'
+Invoke-RedstoneMSI 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi'
 
 ### EXAMPLE 2
 ```
@@ -1028,7 +1540,7 @@ Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_E
 # Installs an MSI and stores the result of the execution into a variable by using the -PassThru option
 ```
 
-\[psobject\] $ExecuteMSIResult = Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -PassThru
+[psobject] $ExecuteMSIResult = Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -PassThru
 
 ### EXAMPLE 4
 ```
@@ -1057,7 +1569,7 @@ Action = 'Install'
     )
 }
 
-if (\[Environment\]::Is64BitOperatingSystem) {
+if ([Environment]::Is64BitOperatingSystem) {
     Invoke-RedstoneMSI @msi -Path 'Origin2016Sr2Setup32and64Bit.msi'
 } else {
     Invoke-RedstoneMSI @msi -Path 'Origin2016Sr2Setup32Bit.msi'
@@ -1189,7 +1701,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: None
+Default value: $PWD.Path
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1212,7 +1724,6 @@ Accept wildcard characters: False
 
 ### -MsiDisplay
 Overrides the default MSI Display Settings.
-Default: $global:Winstall.Settings.Functions.InvokeMSI.Display
 
 ```yaml
 Type: System.String
@@ -1245,20 +1756,19 @@ Accept wildcard characters: False
 Returns ExitCode, StdOut, and StdErr output from the process.
 
 ```yaml
-Type: System.Management.Automation.SwitchParameter
+Type: System.Boolean
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: False
+Default value: True
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -LogFileF
-When using \[Redstone\], this will be overridden via $PSDefaultParameters.
-Default: $global:Winstall.Settings.Logs.PathF
+When using [Redstone], this will be overridden via $PSDefaultParameters.
 
 ```yaml
 Type: System.String
@@ -1267,7 +1777,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: "${env:Temp}\{Invoke-RedstoneMsi_{1}_{0}.log"
+Default value: "${env:Temp}\Invoke-RedstoneMsi.{1}.{0}.log"
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1280,10 +1790,238 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ## NOTES
+Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
+Copyright (C) 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[http://psappdeploytoolkit.com](http://psappdeploytoolkit.com)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonemsi](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonemsi)
+
+
+***
+
+# Invoke-RedstoneObjectMethod
+
+Invoke method on any object.
+
+## SYNTAX
+
+### Positional (Default)
+```
+Invoke-RedstoneObjectMethod [-InputObject] <Object> [-MethodName] <String> [[-ArgumentList] <Object[]>]
+ [<CommonParameters>]
+```
+
+### Named
+```
+Invoke-RedstoneObjectMethod [-InputObject] <Object> [-MethodName] <String> [-Parameter] <Hashtable>
+ [<CommonParameters>]
+```
+
+## DESCRIPTION
+Invoke method on any object with or without using named parameters.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+$ShellApp = New-Object -ComObject 'Shell.Application'
+```
+
+$null = Invoke-ObjectMethod -InputObject $ShellApp -MethodName 'MinimizeAll'
+
+Minimizes all windows.
+
+### EXAMPLE 2
+```
+$ShellApp = New-Object -ComObject 'Shell.Application'
+```
+
+$null = Invoke-ObjectMethod -InputObject $ShellApp -MethodName 'Explore' -Parameter @{'vDir'='C:\Windows'}
+
+Opens the C:\Windows folder in a Windows Explorer window.
+
+## PARAMETERS
+
+### -InputObject
+Specifies an object which has methods that can be invoked.
+
+```yaml
+Type: System.Object
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MethodName
+Specifies the name of a method to invoke.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ArgumentList
+Argument to pass to the method being executed.
+Allows execution of method without specifying named parameters.
+
+```yaml
+Type: System.Object[]
+Parameter Sets: Positional
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Parameter
+Argument to pass to the method being executed.
+Allows execution of method by using named parameters.
+
+```yaml
+Type: System.Collections.Hashtable
+Parameter Sets: Named
+Aliases:
+
+Required: True
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+This is an internal script function and should typically not be called directly.
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneobjectmethod](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneobjectmethod)
+
+
+***
+
+# Invoke-RedstoneRegistryTakeOwnership
+
+
+## SYNTAX
+
+```
+Invoke-RedstoneRegistryTakeOwnership [[-RootKey] <String>] [-Key] <String> [[-Sid] <SecurityIdentifier>]
+ [[-Recurse] <Boolean>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+{{ Fill in the Description }}
+
+## EXAMPLES
+
+### Example 1
+```powershell
+PS C:\> {{ Add example code here }}
+```
+
+{{ Add example description here }}
+
+## PARAMETERS
+
+### -RootKey
+{{ Fill RootKey Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Key
+{{ Fill Key Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Sid
+{{ Fill Sid Description }}
+
+```yaml
+Type: System.Security.Principal.SecurityIdentifier
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Recurse
+{{ Fill Recurse Description }}
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: True
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+Ref: https://stackoverflow.com/a/35843420/17552750
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneregistrytakeownership](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneregistrytakeownership)
+
+
+***
 
 # Invoke-RedstoneRun
 
@@ -1293,47 +2031,55 @@ Runs the given command.
 
 ### Cmd
 ```
-Invoke-RedstoneRun [-Cmd] <String> [-WorkingDirectory <String>] [-PassThru <Boolean>] [-Wait <Boolean>]
- [-WindowStyle <String>] [-LogFile <FileInfo>] [<CommonParameters>]
+Invoke-RedstoneRun [-Cmd] <String> [-CaptureConsoleOut] [-WorkingDirectory <String>] [-PassThru <Boolean>]
+ [-Wait <Boolean>] [-WindowStyle <String>] [-LogFile <FileInfo>] [<CommonParameters>]
 ```
 
 ### FilePath
 ```
-Invoke-RedstoneRun -FilePath <String> [-ArgumentList <String[]>] [-WorkingDirectory <String>]
- [-PassThru <Boolean>] [-Wait <Boolean>] [-WindowStyle <String>] [-LogFile <FileInfo>] [<CommonParameters>]
+Invoke-RedstoneRun -FilePath <String> [-ArgumentList <String[]>] [-CaptureConsoleOut]
+ [-WorkingDirectory <String>] [-PassThru <Boolean>] [-Wait <Boolean>] [-WindowStyle <String>]
+ [-LogFile <FileInfo>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-This command sends a single command to \`Start-Process\` in a way that is standardized for Winstall.
-For convenience, you can use the \`Cmd\` parameter, passing a single string that contains your executable and parameters; see examples.
+This command sends a single command to `Start-Process` in a way that is standardized.
+For convenience, you can use the `Cmd` parameter, passing a single string that contains your executable and parameters; see examples.
 
-The command will return a \`\[hashtable\]\` including the Process results, standard output, and standard error.
+The command will return a `[hashtable]` including the Process results, standard output, and standard error:
 
-This function has been vetted for several years, but if you run into issues, try using \`Start-Process\`.
+```
+@{
+    'Process' = $proc; # The result from Start-Process.
+    'StdOut'  = $stdout; # This is an array, as returned from `Get-Content`.
+    'StdErr'  = $stderr; # This is an array, as returned from `Get-Content`.
+}
+```
+
+This function has been vetted for several years, but if you run into issues, try using `Start-Process`.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-# Use `Cmd` parameter
+$result = Invoke-RedstoneRun """${firefox_setup_exe}"" /INI=""${ini}"""
 ```
 
-$result = Invoke-RedstoneRun """${firefox_setup_exe}"" /INI=""${ini}"""
+Use `Cmd` parameter
 
 ### EXAMPLE 2
 ```
-# Use `FilePath` and `ArgumentList` parameters
+$result = Invoke-RedstoneRun -FilePath $firefox_setup_exe -ArgumentList @("/INI=""${ini}""")
 ```
 
-$result = Invoke-RedstoneRun -FilePath $firefox_setup_exe -ArgumentList @("/INI=""${ini}""")
+Use `FilePath` and `ArgumentList` parameters
 
 ### EXAMPLE 3
 ```
-# Get the ExitCode
+$result.Process.ExitCode
 ```
 
-$result = Invoke-RedstoneRun """${firefox_setup_exe}"" /INI=""${ini}"""
-$result.Process.ExitCode
+Get the ExitCode
 
 ## PARAMETERS
 
@@ -1356,7 +2102,7 @@ Accept wildcard characters: False
 Specifies the optional path and file name of the program that runs in the process.
 Enter the name of an executable file or of a document, such as a .txt or .doc file, that is associated with a program on the computer.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.String
@@ -1373,7 +2119,7 @@ Accept wildcard characters: False
 ### -ArgumentList
 Specifies parameters or parameter values to use when this cmdlet starts the process.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.String[]
@@ -1387,11 +2133,26 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -CaptureConsoleOut
+{{ Fill CaptureConsoleOut Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -WorkingDirectory
 Specifies the location of the executable file or document that runs in the process.
 The default is the current folder.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.String
@@ -1406,12 +2167,10 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-Default: $$true
-
 Returns a process object for each process that the cmdlet started.
 By default, this cmdlet does generate output.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.Boolean
@@ -1426,12 +2185,10 @@ Accept wildcard characters: False
 ```
 
 ### -Wait
-Default: $true
-
 Indicates that this cmdlet waits for the specified process to complete before accepting more input.
 This parameter suppresses the command prompt or retains the window until the process finishes.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.Boolean
@@ -1446,12 +2203,10 @@ Accept wildcard characters: False
 ```
 
 ### -WindowStyle
-Default: Hidden
-
 Specifies the state of the window that is used for the new process.
 The acceptable values for this parameter are: Normal, Hidden, Minimized, and Maximized.
 
-Passes Directly to \`Start-Process\`; see \`Get-Help Start-Process\`.
+Passes Directly to `Start-Process`; see `Get-Help Start-Process`.
 
 ```yaml
 Type: System.String
@@ -1488,16 +2243,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### [hashtable]
-### @{
-###     'Process' = $proc; # The result from Start-Process.
-###     'StdOut'  = $stdout; # This is an array, as returned from `Get-Content`.
-###     'StdErr'  = $stderr; # This is an array, as returned from `Get-Content`.
-### }
 ## NOTES
 
 ## RELATED LINKS
 
-[https://git.cas.unt.edu/winstall/winstall/wikis/Invoke-RedstoneRun](https://git.cas.unt.edu/winstall/winstall/wikis/Invoke-RedstoneRun)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonerun](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonerun)
+
+
+***
 
 # Mount-RedstoneWim
 
@@ -1599,6 +2352,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+***
+
 # New-Redstone
 
 Create a RedStone Class.
@@ -1636,7 +2392,6 @@ PS C:\> {{ Add example code here }}
 ## PARAMETERS
 
 ### -SettingsJson
-Type: \[string\]
 Path to the settings.json file.
 
 ```yaml
@@ -1652,7 +2407,6 @@ Accept wildcard characters: False
 ```
 
 ### -Publisher
-Type: \[string\]
 Name of the publisher, like "Mozilla".
 
 ```yaml
@@ -1668,7 +2422,6 @@ Accept wildcard characters: False
 ```
 
 ### -Product
-Type: \[string\]
 Name of the product, like "Firefox ESR".
 
 ```yaml
@@ -1684,9 +2437,8 @@ Accept wildcard characters: False
 ```
 
 ### -Version
-Type: \[string\]
 Version of the product, like "108.0.1".
-This was deliberatly not cast as a \[version\] to allow handling of non-semantic versioning.
+This was deliberatly not cast as a [version] to allow handling of non-semantic versioning.
 
 ```yaml
 Type: System.String
@@ -1701,7 +2453,6 @@ Accept wildcard characters: False
 ```
 
 ### -Action
-Type: \[string\]
 Action that is being taken.
 This is purely cosmetic and directly affects the log name.
 For Example:
@@ -1731,14 +2482,20 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Array with two Values:
+### `System.Array` with two Values:
 ###     1. Redstone. The Redstone class
 ###     2. PSObject. The results of parsing the provided settings.json file. Null if parameters supplied.
 ## NOTES
-- Allows access to the Redstone class without having to use \`Using Module Redstone\`.
+Allows access to the Redstone class without having to use `Using Module Redstone`.
     - Ref: https://stephanevg.github.io/powershell/class/module/DATA-How-To-Write-powershell-Modules-with-classes/
 
 ## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#new-redstone](https://github.com/VertigoRay/PSRedstone/wiki/Functions#new-redstone)
+
+
+***
+
 # New-RedstoneWim
 
 {{ Fill in the Synopsis }}
@@ -1868,3 +2625,119 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+***
+
+# Set-RedstoneRegsitryKeyPermissions
+
+
+## SYNTAX
+
+```
+Set-RedstoneRegsitryKeyPermissions [[-RootKey] <String>] [[-Key] <String>] [[-Sid] <SecurityIdentifier>]
+ [[-Recurse] <Boolean>] [[-RecurseLevel] <Int32>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+{{ Fill in the Description }}
+
+## EXAMPLES
+
+### Example 1
+```powershell
+PS C:\> {{ Add example code here }}
+```
+
+{{ Add example description here }}
+
+## PARAMETERS
+
+### -RootKey
+{{ Fill RootKey Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Key
+{{ Fill Key Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Sid
+{{ Fill Sid Description }}
+
+```yaml
+Type: System.Security.Principal.SecurityIdentifier
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Recurse
+{{ Fill Recurse Description }}
+
+```yaml
+Type: System.Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RecurseLevel
+{{ Fill RecurseLevel Description }}
+
+```yaml
+Type: System.Int32
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 5
+Default value: 0
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+Ref: https://stackoverflow.com/a/35843420/17552750
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-redstoneregsitrykeypermissions](https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-redstoneregsitrykeypermissions)
+
