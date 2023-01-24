@@ -1,7 +1,10 @@
-This article updated for this version of PSRedstone.
+![PSRedstone](https://tinyurl.com/2p8xny2m) `v2023.1.20.188` functionality is covered in this article.
+This article has been automatically updated with [playPS](https://github.com/PowerShell/platyPS).
 To see previous versions review the [history](Functions/_history).
 
-﻿- [Assert-RedstoneIsElevated](#assert-redstoneiselevated)
+**Table of Contents:**
+
+- [Assert-RedstoneIsElevated](#assert-redstoneiselevated)
 - [Assert-RedstoneIsMutexAvailable](#assert-redstoneismutexavailable)
 - [Assert-RedstoneIsNonInteractiveShell](#assert-redstoneisnoninteractiveshell)
 - [Dismount-RedstoneWim](#dismount-redstonewim)
@@ -827,8 +830,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-[Hashtable]
-
+### [Hashtable] As returned from `Invoke-RedstoneRun`.
+### @{
+###     'Process' = $proc; # The result from Start-Process; as returned from `Invoke-RedstoneRun`.
+###     'StdOut'  = $stdout;
+###     'StdErr'  = $stderr;
+### }
 ## NOTES
 
 ## RELATED LINKS
