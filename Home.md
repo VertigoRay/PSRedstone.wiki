@@ -8,3 +8,11 @@ It shoud go without saying that [I'm a fan](https://namemc.com/profile/VertigoRa
 The simplicity of the game and how far you can push things into automation, even with out any mods, is quite enthralling.
 Obviously, mining [redstone](https://minecraft.fandom.com/wiki/Redstone_Ore) is the first step to building more elaborate creations in Minecraft.
 I believe that using PSRedstone will be a good first step to building more elaborate, yet simple, deployment packages.
+
+# Install
+
+Install the *PSRedstone* module from the [PowerShell Gallery](https://powershellgallery.com):
+
+```powershell
+Install-Module -Name PSRedstone -Scope CurrentUser
+```
