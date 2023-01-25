@@ -1,12 +1,20 @@
+The *Redstone* class is a helper class that makes some things a little easier in a way that only a class object can do.
+None of the functions in *PSRedstone* rely on the class itself.
+However, using the class can augment functionality.
+You just need to provide a `settings.json` and a *Redstone Block* ( ͡° ͜ʖ ͡°) at the top of your script to use the module:
+
 # Instantiating *Redstone*
 
-*Redstone* can be instantiated in one of three way:
+*Redstone* can be instantiated in one of three ways:
 
 - Without parameters: `New-Redstone`
 - With a parameter: `New-Redstone $fullPathToSettingsJson`; where the parameter can be cast as `[IO.FileInfo]`, so a UNC path will not work.
 - With parameters: `New-Redstone $Publisher $Product $Version $Action`; where all of those parameters are `[string]`s.
 
 If *Redstone* is instantiated with no parameters, [a `settings.json`](#the-settings-json-file) must exist.
+The parameters and data in the `settings.json` are just used to make some decisions easier.
+For example, 
+
 ## The Settings JSON File
 
 *Redstone* will look for the case-insensitive JSON file named `settings.json` file in the following order:
@@ -26,13 +34,13 @@ At a minimum, the following structure is required:
 
 ```json
 {
-    "Publisher": "Mozilla",
-    "Product": "Firefox RR",
+    "Publisher": "Acme",
+    "Product": "Rocket",
     "Version": "1.2.3"
 }
 ```
 
-Assuming your *Redstone Block* was setup the same as our example above, `Publisher` should be accessed via:
+Assuming your *Redstone Block* was set up the same as our example above, `Publisher` should be accessed via:
 
 - `$redstone.Settings.JSON.Data.Publisher`
 - `$settings.Publisher`
@@ -41,3 +49,31 @@ Assuming your *Redstone Block* was setup the same as our example above, `Publish
 
 Anything else in the `settings.json` is arbitrary and is purely for use in your scripts.
 See the [Quick Start](#quick-start) for an example.
+
+# Exploring Redstone Class
+
+This exploration assumes that you've [already installed *PSRedstone*](/#install).
+For this article, we'll have an installer for *Acme Rocket 1.2.3* that we're working on.
+Here's our `settings.json`:
+
+```json
+{
+    "Publisher": "Acme",
+    "Product": "Rocket",
+    "Version": "1.2.3",
+    "Installer": {
+        "UserName": "VertigoRay",
+        "CompanyName": "PSRedstone & Co.",
+        "SerialNumber": "bfa7409e-485c-45cf-bd42-1652c2c84e17"
+    }
+}
+```
+
+This is the start of our install script, `install.ps1`:
+
+```powershell
+#region Redstone Block
+#Requires -Modules PSRedstone
+$redstone, $settings = New-Redstone
+#endregion Redstone Block
+```
