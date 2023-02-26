@@ -1,4 +1,4 @@
-﻿PSRedstone `2023.1.24.631` functions are fully documented in this article.
+﻿PSRedstone `2023.2.26.216` functions are fully documented in this article.
 This article has been made availble for your convenience and for easy searching.
 The same information is availble using the [`Get-Help`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help) function in PowerShell.
 The sections of this document have been automatically generated with [platyPS](https://github.com/PowerShell/platyPS) and glued together into a single document.
@@ -18,18 +18,23 @@ To review documentation for a previous version of *PSRedstone*, [review the hist
 - [Get-RedstoneRegistryValueDoNotExpandEnvironmentName](#get-redstoneregistryvaluedonotexpandenvironmentname)
 - [Get-RedstoneRegistryValueOrDefault](#get-redstoneregistryvalueordefault)
 - [Get-RedstoneTranslatedErrorCode](#get-redstonetranslatederrorcode)
+- [Install-RedstoneWindowsUpdateAdv](#install-redstonewindowsupdateadv)
 - [Invoke-RedstoneCmd](#invoke-redstonecmd)
 - [Invoke-RedstoneDownload](#invoke-redstonedownload)
 - [Invoke-RedstoneElevateCurrentProcess](#invoke-redstoneelevatecurrentprocess)
 - [Invoke-RedstoneForceEmptyDirectory](#invoke-redstoneforceemptydirectory)
 - [Invoke-RedstoneMSI](#invoke-redstonemsi)
 - [Invoke-RedstoneObjectMethod](#invoke-redstoneobjectmethod)
+- [Invoke-RedstonePesterDetect](#invoke-redstonepesterdetect)
 - [Invoke-RedstoneRegistryTakeOwnership](#invoke-redstoneregistrytakeownership)
 - [Invoke-RedstoneRun](#invoke-redstonerun)
+- [Invoke-RedstoneTouch](#invoke-redstonetouch)
 - [Mount-RedstoneWim](#mount-redstonewim)
-- [New-Redstone](#new-redstone)
+- [New-RedstoneRedstone](#new-redstoneredstone)
+- [New-RedstoneScheduledTaskTriggerLogonRunAsUser](#new-redstonescheduledtasktriggerlogonrunasuser)
 - [New-RedstoneWim](#new-redstonewim)
 - [Set-RedstoneRegsitryKeyPermissions](#set-redstoneregsitrykeypermissions)
+- [Show-RedstoneToastNotification](#show-redstonetoastnotification)
 
 
 ***
@@ -51,7 +56,7 @@ Assert-RedstoneIsElevated [<CommonParameters>]
 
 ### EXAMPLE 1
 ```
-Assert-RedstoneIsElevated
+Assert-IsElevated
 ```
 
 Returns `$true` if you're  running as an administrator.
@@ -64,13 +69,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [bool]
+`[bool]`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneiselevated](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneiselevated)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-iselevated](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-iselevated)
 
 
 ***
@@ -95,17 +99,17 @@ This is an internal script function and should typically not be called directly.
 
 ### EXAMPLE 1
 ```
-Assert-RedstoneIsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds 500
+Assert-IsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds 500
 ```
 
 ### EXAMPLE 2
 ```
-Assert-RedstoneIsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds (New-TimeSpan -Minutes 5).TotalMilliseconds
+Assert-IsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds (New-TimeSpan -Minutes 5).TotalMilliseconds
 ```
 
 ### EXAMPLE 3
 ```
-Assert-RedstoneIsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds (New-TimeSpan -Seconds 60).TotalMilliseconds
+Assert-IsMutexAvailable -MutexName 'Global\_MSIExecute' -MutexWaitTimeInMilliseconds (New-TimeSpan -Seconds 60).TotalMilliseconds
 ```
 
 ## PARAMETERS
@@ -127,7 +131,7 @@ Accept wildcard characters: False
 
 ### -MutexWaitTimeInMilliseconds
 The number of milliseconds the current thread should wait to acquire an exclusive lock of a named mutex.
-Default is: $Redstone.Settings.'Test-RedstoneIsMutexAvailable'.MutexWaitTimeInMilliseconds
+Default is: $Redstone.Settings.'Test-IsMutexAvailable'.MutexWaitTimeInMilliseconds
 A wait time of -1 milliseconds means to wait indefinitely.
 A wait time of zero does not acquire an exclusive lock but instead tests the state of the wait handle and returns immediately.
 
@@ -149,17 +153,17 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### System.Boolean
+`System.Boolean`
 ## NOTES
-Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
-Copyright (C) 2023 - Raymond Piller (VertigoRay)
-
 - [_MSIExecute Mutex](https://learn.microsoft.com/en-us/windows/win32/msi/-msiexecute-mutex)
+
+> Copyright Ã¢'Â¸ 2015 - PowerShell App Deployment Toolkit Team
+>
+> Copyright Ã¢'Â¸ 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-redstoneismutexavailable](https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-redstoneismutexavailable)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-ismutexavailable](https://github.com/VertigoRay/PSRedstone/wiki/Functions/#assert-ismutexavailable)
 
 
 ***
@@ -177,14 +181,14 @@ Assert-RedstoneIsNonInteractiveShell [<CommonParameters>]
 ## DESCRIPTION
 There are two ways to determine if the current process is in a non-interactive shell:
 
-- See if the user environment is makred as interactive.
-- See if powershell was launced with the -NonInteractive
+- See if the user environment is marked as interactive.
+- See if PowerShell was launched with the -NonInteractive
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Assert-RedstoneIsNonInteractiveShell
+Assert-IsNonInteractiveShell
 ```
 
 If you're typing this into PowerShell, you should see `$false`.
@@ -197,8 +201,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### System.Boolean
+`System.Boolean`
 ## NOTES
 - [Powershell test for noninteractive mode](https://stackoverflow.com/a/34098997/615422)
 - [Environment.UserInteractive Property](https://learn.microsoft.com/en-us/dotnet/api/system.environment.userinteractive)
@@ -206,7 +209,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneisnoninteractiveshell](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-redstoneisnoninteractiveshell)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-isnoninteractiveshell](https://github.com/VertigoRay/PSRedstone/wiki/Functions#assert-isnoninteractiveshell)
 
 
 ***
@@ -228,7 +231,7 @@ Dismount-RedstoneWim [[-MountPath] <DirectoryInfo>] [-LogFileF <FileInfo>] [<Com
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -273,8 +276,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### System.IO.DirectoryInfo
 
 ## OUTPUTS
-
-### System.Object
+`System.Void`
 ## NOTES
 
 ## RELATED LINKS
@@ -304,12 +306,12 @@ If one of these is true, it'll stop looking and return the `IO.FileInfo` of the 
 
 ### EXAMPLE 1
 ```
-Get-RedstoneExeFileInfo 'notepad.exe'
+Get-ExeFileInfo 'notepad.exe'
 ```
 
 ### EXAMPLE 2
 ```
-Get-RedstoneExeFileInfo 'chrome.exe'
+Get-ExeFileInfo 'chrome.exe'
 ```
 
 ## PARAMETERS
@@ -335,13 +337,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [IO.FileInfo]
+`[IO.FileInfo]`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneexefileinfo](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneexefileinfo)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-exefileinfo](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-exefileinfo)
 
 
 ***
@@ -391,12 +392,12 @@ Returns information about application publisher, name & version, product code, u
 
 ### EXAMPLE 1
 ```
-Get-RedstoneInstalledApplication -Name 'Adobe Flash'
+Get-InstalledApplication -Name 'Adobe Flash'
 ```
 
 ### EXAMPLE 2
 ```
-Get-RedstoneInstalledApplication -ProductCode '{1AD147D0-BE0E-3D6C-AC11-64F6DC4163F1}'
+Get-InstalledApplication -ProductCode '{1AD147D0-BE0E-3D6C-AC11-64F6DC4163F1}'
 ```
 
 ## PARAMETERS
@@ -508,8 +509,6 @@ Accept wildcard characters: False
 ```
 
 ### -UninstallRegKeys
-Default: `$global:Redstone.Settings.Functions.Get-InstalledApplication.UninstallRegKeys`
-
 Private Parameter; used for debug overrides.
 
 ```yaml
@@ -533,13 +532,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [hashtable[]]
+`[hashtable[]]`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneinstalledapplication](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneinstalledapplication)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-installedapplication](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-installedapplication)
 
 
 ***
@@ -561,7 +559,7 @@ Get message for MSI error code by reading it from msimsg.dll
 
 ### EXAMPLE 1
 ```
-Get-RedstoneMsiExitCodeMessage -MsiExitCode 1618
+Get-MsiExitCodeMessage -MsiExitCode 1618
 ```
 
 ## PARAMETERS
@@ -603,17 +601,17 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 This is an internal script function and should typically not be called directly.
 - https://learn.microsoft.com/en-us/previous-versions//aa368542(v=vs.85)
 
-Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
-Copyright (C) 2023 - Raymond Piller (VertigoRay)
+> Copyright Ã¢'Â¸ 2015 - PowerShell App Deployment Toolkit Team
+>
+> Copyright Ã¢'Â¸ 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsiexitcodemessage](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsiexitcodemessage)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-msiexitcodemessage](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-msiexitcodemessage)
 
 
 ***
@@ -647,24 +645,24 @@ Use the Windows Installer object to read all of the properties from a Windows In
 # Retrieve all of the properties from the default 'Property' table.
 ```
 
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst'
 
 ### EXAMPLE 2
 ```
 # Retrieve all of the properties from the 'Property' table and then pipe to Select-Object to select the ProductCode property.
 ```
 
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -TransformPath 'C:\Package\AppDeploy.mst' -Table 'Property' | Select-Object -ExpandProperty ProductCode
 
 ### EXAMPLE 3
 ```
 # Retrieves the Summary Information for the Windows Installer database.
 ```
 
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
-Get-RedstoneMsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
+Get-MsiTableProperty -Path 'C:\Package\AppDeploy.msi' -GetSummaryInformation
 
 ## PARAMETERS
 
@@ -710,7 +708,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 'Property' } Else { 'MsiPatchMetadata' })
+Default value: $(if ([IO.Path]::GetExtension($Path) -eq '.msi') { 'Property' } else { 'MsiPatchMetadata' })
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -726,7 +724,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 1 } Else { 2 })
+Default value: $(if ([IO.Path]::GetExtension($Path) -eq '.msi') { 1 } else { 2 })
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -742,7 +740,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: $(If ([IO.Path]::GetExtension($Path) -eq '.msi') { 2 } Else { 3 })
+Default value: $(if ([IO.Path]::GetExtension($Path) -eq '.msi') { 2 } else { 3 })
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -785,16 +783,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 This is an internal script function and should typically not be called directly.
 
-Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
-Copyright (C) 2023 - Raymond Piller (VertigoRay)
+> Copyright Ã¢'Â¸ 2015 - PowerShell App Deployment Toolkit Team
+>
+> Copyright Ã¢'Â¸ 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsitableproperty](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonemsitableproperty)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-msitableproperty](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-msitableproperty)
 
 
 ***
@@ -815,7 +813,7 @@ Recursively probe registry key's sub-key's and values and output a sorted array.
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -843,12 +841,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonerecursiveregistrykey](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonerecursiveregistrykey)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-recursiveregistrykey](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-recursiveregistrykey)
 
 
 ***
@@ -870,7 +867,7 @@ Get-RedstoneRegistryValueDoNotExpandEnvironmentName [[-Key] <String>] [[-Value] 
 
 ### EXAMPLE 1
 ```
-Get-RedstoneRegistryValueDoNotExpandEnvironmentName HKCU:\Thing Foo
+Get-RegistryValueDoNotExpandEnvironmentName HKCU:\Thing Foo
 ```
 
 True
@@ -913,13 +910,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [bool]
+`[bool]`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvaluedonotexpandenvironmentname](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvaluedonotexpandenvironmentname)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registryvaluedonotexpandenvironmentname](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registryvaluedonotexpandenvironmentname)
 
 
 ***
@@ -941,7 +937,7 @@ Get-RedstoneRegistryValueOrDefault [[-RegistryKey] <String>] [-RegistryValue] <S
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -1044,12 +1040,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvalueordefault](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstoneregistryvalueordefault)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registryvalueordefault](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registryvalueordefault)
 
 
 ***
@@ -1070,7 +1065,7 @@ Get-RedstoneTranslatedErrorCode [-ErrorCode] <Win32Exception> [-MECM] [<CommonPa
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -1113,14 +1108,283 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
+`System.ComponentModel.Win32Exception`
 ## NOTES
 https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.win32exception
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonetranslatederrorcode](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-redstonetranslatederrorcode)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-translatederrorcode](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-translatederrorcode)
 
+
+***
+
+# Install-RedstoneWindowsUpdateAdv
+
+This is an advanced function for scheduling the install and reboot Windows Updates.
+It utilizes and augments functionality provided by [PSWindowsUpdate](https://www.powershellgallery.com/packages/PSWindowsUpdate).
+
+## SYNTAX
+
+### PSWindowsUpdate (Default)
+```
+Install-RedstoneWindowsUpdateAdv [-LastDeploymentChangeThresholdDays <Int32>] [-ScheduleJob <DateTime>]
+ [-ScheduleReboot <DateTime>] [-ToastNotification <Hashtable>] [-FixWUAU] [<CommonParameters>]
+```
+
+### NoPSWindowsUpdate
+```
+Install-RedstoneWindowsUpdateAdv [-NoPSWindowsUpdate] [-ToastNotification <Hashtable>] [-FixWUAU]
+ [<CommonParameters>]
+```
+
+## DESCRIPTION
+This advanced function for installing Windows Updates will try to fix Windows Updates, if desired, and fail back to non-PowerShell mechanisms for forcing Windows Updates.
+It utilizes and augments functionality provided by [PSWindowsUpdate](https://www.powershellgallery.com/packages/PSWindowsUpdate).
+
+If you want PSWindowsUpdate to send a report, you can use [PSDefaultParameterValues](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parameters_default_values?view=powershell-5.1) to make that happen:
+
+```powershell
+$PSDefaultParameterValues.Set_Item('Install-WindowsUpdate:SendReport', $true)
+$PSDefaultParameterValues.Set_Item('Install-WindowsUpdate:SendHistory', $true)
+$PSDefaultParameterValues.Set_Item('Install-WindowsUpdate:PSWUSettings', @{
+    SmtpServer = 'smtp.sendgrid.net'
+    Port = 465
+    UseSsl = $true
+    From = '{1} \<{0}@mailinator.com>' -f (& HOSTNAME.EXE), $env:ComputerName
+    To = 'PSRedstone@mailinator.com'
+})
+```
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Install-WindowsUpdateAdv
+```
+
+This will install all available updates now and restart now.
+
+### EXAMPLE 2
+```
+Install-WindowsUpdateAdv -FixWUAU
+```
+
+This will attempt to fix the WUAU service, install all available updates now, and restart immediately afterwards.
+
+### EXAMPLE 3
+```
+Install-WindowsUpdateAdv -LastDeploymentChangeThresholdDays 30 -FixWUAU
+```
+
+This will attempt to fix the WUAU service, install all available updates now that are more than 30 days old, and restart immediately afterwards.
+
+### EXAMPLE 4
+```
+Install-WindowsUpdateAdv -LastDeploymentChangeThresholdDays 30 -FixWUAU -ScheduleJob ((Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-7) | Get-Date -Format 'O')
+```
+
+This will attempt to fix the WUAU service now, install all available updates today at 5 pm that are more than 30 days old, and restart immediately afterwards.
+
+### EXAMPLE 5
+```
+Install-WindowsUpdateAdv -LastDeploymentChangeThresholdDays 30 -FixWUAU -ScheduleJob ((Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-7) | Get-Date -Format 'O') -ScheduleReboot ((Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-1) | Get-Date -Format 'O')
+```
+
+This will attempt to fix the WUAU service now, install all available updates today at 5 pm that are more than 30 days old, and restart today at 11 pm.
+
+### EXAMPLE 6
+```
+Install-WindowsUpdateAdv -LastDeploymentChangeThresholdDays 30 -FixWUAU -ScheduleJob $scheduleJob -ScheduleReboot $scheduleReboot -ToastNotification $toastNotification
+```
+
+This will show a toast notification for any logged on users, attempt to fix the WUAU service now, install all available updates today at 5 pm that are more than 30 days old, and restart today at 11 pm.
+The variables were defined like this:
+
+```powershell
+$scheduleJob = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-7) | Get-Date -Format 'O' # 5pm today
+$scheduleReboot = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-1) | Get-Date -Format 'O' # 11pm today
+
+$toastNotification  = @{
+    ToastNotifier = 'Tech Solutions: Endpoint Solutions Engineering'
+    ToastTitle = 'Windows Update'
+    ToastText = 'This computer is at least 30 days overdue for {0} Windows Update{1}.
+{2} being forced on your system {3}.
+A reboot may occur {4}.'
+    ToastTextFormatters = @(
+        @($null, 's')
+        @('The update is', 'Updates are')
+        @(('on {0}' -f ($scheduleJob | Get-Date -Format (Get-Culture).DateTimeFormat.FullDateTimePattern)), 'now')
+        @(('on {0}' -f ($scheduleReboot | Get-Date -Format (Get-Culture).DateTimeFormat.FullDateTimePattern)), 'immediately afterwards')
+    )
+}
+```
+
+### EXAMPLE 7
+```
+Install-WindowsUpdateAdv -FixWUAU -NoPSWindowsUpdate
+```
+
+This will attempt to fix the WUAU service, install all available updates now, and restart immediately afterwards.
+
+## PARAMETERS
+
+### -LastDeploymentChangeThresholdDays
+When using `PSWindowsUpdate`, this will check the `LastDeploymentChangeTime` and install updates past the threshold.
+
+```yaml
+Type: System.Int32
+Parameter Sets: PSWindowsUpdate
+Aliases:
+
+Required: False
+Position: Named
+Default value: 0
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ScheduleJob
+Schedule with a valid `[datetime]` value.
+I suggest using `Get-Date -Format O` to get a convertable string.
+
+```powershell
+$scheduleJob = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-7) | Get-Date -Format 'O' # 5pm today
+```
+
+```yaml
+Type: System.DateTime
+Parameter Sets: PSWindowsUpdate
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ScheduleReboot
+Schedule with a valid `[datetime]` value.
+I suggest using `Get-Date -Format O` to get a convertable string.
+
+```powershell
+$scheduleReboot = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-1) | Get-Date -Format 'O' # 11pm today
+```
+
+```yaml
+Type: System.DateTime
+Parameter Sets: PSWindowsUpdate
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoPSWindowsUpdate
+Do NOT install the PSWindowsUpdate module.
+When this option is used, none of the advanced scheduling or reporting options are available.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: NoPSWindowsUpdate
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ToastNotification
+If this parameter is not provided, not Toast Notification will be shown.
+A hashtable used to [splat](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-5.1) into the PSRedstone Show-ToastNotification function.
+
+The `ToastText` parameter will be [formatted](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-5.1#format-operator--f) with:
+
+0.
+`$updateCount`
+1.
+`$ToastNotification.ToastTextFormatters[0][$updateCount -gt 1]`
+2.
+`$ToastNotification.ToastTextFormatters[1][$updateCount -gt 1]`
+3.
+`$ToastNotification.ToastTextFormatters[2][$ScheduleJob -as [bool]]`
+4.
+`$ToastNotification.ToastTextFormatters[3][$ScheduleReboot -as [bool]]`
+
+Here's an example:
+
+```powershell
+$lastDeploymentChangeThresholdDays = 30
+$scheduleJob = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-7) | Get-Date -Format 'O' # 5pm today
+$scheduleReboot = (Get-Date -Format 'MM-dd-yyyy' | Get-Date).AddDays(1).AddHours(-1) | Get-Date -Format 'O' # 11pm today
+
+$toastNotification  = @{
+    ToastNotifier = 'Tech Solutions: Endpoint Solutions Engineering'
+    ToastTitle = 'Windows Update'
+    ToastText = 'This computer is at least 30 days overdue for {0} Windows Update{1}.
+{2} being forced on your system {3}.
+A reboot may occur {4}.'
+    ToastTextFormatters = @(
+        @($null, 's')
+        @('The update is', 'Updates are')
+        @(('on {0}' -f ($scheduleJob | Get-Date -Format (Get-Culture).DateTimeFormat.FullDateTimePattern)), 'now')
+        @(('on {0}' -f ($scheduleReboot | Get-Date -Format (Get-Culture).DateTimeFormat.FullDateTimePattern)), 'immediately afterwards')
+    )
+}
+```
+
+When `$toastNotification` is passed to this function, and there are five Windows Updates past due, it will result in a Toast Notification like this:
+
+> `Tech Solutions: Endpoint Solutions Engineering`
+>
+> # Windows Update
+>
+> This computer is at least 30 days overdue for 5 Windows Updates.
+Updates are being forced on your system on Saturday, February 11, 2023 5:00:00 PM.
+Reboot will occur on Saturday, February 11, 2023 11:00:00 PM.
+
+```yaml
+Type: System.Collections.Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -FixWUAU
+Attempt to fix the WUAU service.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
 
 ***
 
@@ -1136,15 +1400,24 @@ Invoke-RedstoneCmd [-Cmd] <String> [-KeepOpen] [-StringMod] [-Quiet] [-DisableAu
 ```
 
 ## DESCRIPTION
-This just runs a command in ComSpec by passing it to `Invoke-RedstoneRun`.
+This just runs a command in ComSpec by passing it to `Invoke-Run`.
+If you don't *need* ComSpec to run the command, it's normally best to just use `Invoke-Run`.
 
-If you don't *need* ComSpec to run the command, it's normally best to just use `Invoke-RedstoneRun`.
+Returns the same object as `Invoke-Run`
+
+```
+@{
+    'Process' = $proc; # The result from Start-Process; as returned from `Invoke-Run`.
+    'StdOut'  = $stdout;
+    'StdErr'  = $stderr;
+}
+```
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Invoke-RedstoneCmd "MKLINK /D Temp C:\Temp"
+Invoke-Cmd "MKLINK /D Temp C:\Temp"
 ```
 
 ## PARAMETERS
@@ -1263,18 +1536,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [Hashtable] As returned from `Invoke-RedstoneRun`.
-### @{
-###     'Process' = $proc; # The result from Start-Process; as returned from `Invoke-RedstoneRun`.
-###     'StdOut'  = $stdout;
-###     'StdErr'  = $stderr;
-### }
+`[Hashtable] As returned from `Invoke-Run`.`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonecmd](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonecmd)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-cmd](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-cmd)
 
 
 ***
@@ -1310,17 +1577,17 @@ A checksum will be validated if it is supplied.
 
 ### EXAMPLE 1
 ```
-Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFile (Join-Path $env:Temp 'VMware-Horizon-Client-2212-8.8.0-21079405.exe')
+Invoke-Download 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFile (Join-Path $env:Temp 'VMware-Horizon-Client-2212-8.8.0-21079405.exe')
 ```
 
 ### EXAMPLE 2
 ```
-Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp
+Invoke-Download 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp
 ```
 
 ### EXAMPLE 3
 ```
-Invoke-RedstoneDownload 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp -Checksum 'sha256:a0bac35619328f5f9aa56508572f343f7a388286768b31ab95377c37b052e5ac'
+Invoke-Download 'https://download3.vmware.com/software/CART23FQ4_WIN_2212/VMware-Horizon-Client-2212-8.8.0-21079405.exe' -OutFolder $env:Temp -Checksum 'sha256:a0bac35619328f5f9aa56508572f343f7a388286768b31ab95377c37b052e5ac'
 ```
 
 ## PARAMETERS
@@ -1395,12 +1662,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonedownload](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonedownload)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-download](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-download)
 
 
 ***
@@ -1422,7 +1688,7 @@ Invoke-RedstoneElevateCurrentProcess [<CommonParameters>]
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -1435,13 +1701,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
+`System.Void`
 ## NOTES
 Ref: https://stackoverflow.com/a/35843420/17552750
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneelevatecurrentprocess](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneelevatecurrentprocess)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-elevatecurrentprocess](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-elevatecurrentprocess)
 
 
 ***
@@ -1462,7 +1728,7 @@ Invoke-RedstoneForceEmptyDirectory [-Path] <DirectoryInfo> [<CommonParameters>]
 
 ### EXAMPLE 1
 ```
-$MountPath.FullName | Invoke-RedstoneForceEmptyDirectory
+$MountPath.FullName | Invoke-ForceEmptyDirectory
 ```
 
 ## PARAMETERS
@@ -1488,12 +1754,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
+`System.Void`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneforceemptydirectory](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneforceemptydirectory)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-forceemptydirectory](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-forceemptydirectory)
 
 
 ***
@@ -1526,35 +1792,35 @@ Expects transform files to be in the same directory as the MSI file.
 # Installs an MSI
 ```
 
-Invoke-RedstoneMSI 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi'
+Invoke-MSI 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi'
 
 ### EXAMPLE 2
 ```
 # Installs an MSI, applying a transform and overriding the default MSI toolkit parameters
 ```
 
-Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -Transform 'Adobe_FlashPlayer_11.2.202.233_x64_EN_01.mst' -Parameters '/QN'
+Invoke-MSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -Transform 'Adobe_FlashPlayer_11.2.202.233_x64_EN_01.mst' -Parameters '/QN'
 
 ### EXAMPLE 3
 ```
 # Installs an MSI and stores the result of the execution into a variable by using the -PassThru option
 ```
 
-[psobject] $ExecuteMSIResult = Invoke-RedstoneMSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -PassThru
+[psobject] $ExecuteMSIResult = Invoke-MSI -Action 'Install' -Path 'Adobe_FlashPlayer_11.2.202.233_x64_EN.msi' -PassThru
 
 ### EXAMPLE 4
 ```
 # Uninstalls an MSI using a product code
 ```
 
-Invoke-RedstoneMSI -Action 'Uninstall' -Path '{26923b43-4d38-484f-9b9e-de460746276c}'
+Invoke-MSI -Action 'Uninstall' -Path '{26923b43-4d38-484f-9b9e-de460746276c}'
 
 ### EXAMPLE 5
 ```
 # Installs an MSP
 ```
 
-Invoke-RedstoneMSI -Action 'Patch' -Path 'Adobe_Reader_11.0.3_EN.msp'
+Invoke-MSI -Action 'Patch' -Path 'Adobe_Reader_11.0.3_EN.msp'
 
 ### EXAMPLE 6
 ```
@@ -1570,9 +1836,9 @@ Action = 'Install'
 }
 
 if ([Environment]::Is64BitOperatingSystem) {
-    Invoke-RedstoneMSI @msi -Path 'Origin2016Sr2Setup32and64Bit.msi'
+    Invoke-MSI @msi -Path 'Origin2016Sr2Setup32and64Bit.msi'
 } else {
-    Invoke-RedstoneMSI @msi -Path 'Origin2016Sr2Setup32Bit.msi'
+    Invoke-MSI @msi -Path 'Origin2016Sr2Setup32Bit.msi'
 }
 
 ## PARAMETERS
@@ -1777,7 +2043,7 @@ Aliases:
 
 Required: False
 Position: Named
-Default value: "${env:Temp}\Invoke-RedstoneMsi.{1}.{0}.log"
+Default value: "${env:Temp}\Invoke-Msi.{1}.{0}.log"
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -1788,14 +2054,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
+`System.Collections.Hashtable`
 ## NOTES
 Copyright (C) 2015 - PowerShell App Deployment Toolkit Team
 Copyright (C) 2023 - Raymond Piller (VertigoRay)
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonemsi](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonemsi)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-msi](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-msi)
 
 
 ***
@@ -1911,14 +2177,252 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
 ## NOTES
 This is an internal script function and should typically not be called directly.
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneobjectmethod](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneobjectmethod)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-objectmethod](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-objectmethod)
 
+
+***
+
+# Invoke-RedstonePesterDetect
+
+Run a scriptblock that contains Pester tests that can be used for MECM Application Detection.
+
+## SYNTAX
+
+```
+Invoke-RedstonePesterDetect [-PesterScriptBlock] <ScriptBlock> [[-PesterScriptBlockParam] <Hashtable>]
+ [[-PublisherProductVersion] <String>] [-DevMode] [<CommonParameters>]
+```
+
+## DESCRIPTION
+```powershell
+$ppv = 'VertigoRay Assert-IsElevated 1.2.3'
+$sb = {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]
+        $FunctionName
+    )
+
+    Describe $FunctionName {
+        It 'Return Boolean' {
+            {
+                & $FunctionName | Should -BeOfType 'System.Boolean'
+            } | Should -Not -Throw
+        }
+    }
+}
+$params = @{
+    FunctionName = 'Assert-IsElevated'
+}
+Invoke-PesterDetect -PesterScriptBlock $sb -PesterScriptBlockParam $params -PublisherProductVersion $ppv
+```
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Invoke-PesterDetect -PesterScriptBlock $sb -PesterScriptBlockParam $params -PublisherProductVersion $ppv
+```
+
+This will run the PowerShell code block below returning ONLY the `Detection SUCCESSFUL` message if the detection was successful.
+
+```text
+Detection SUCCESSFUL: VertigoRay Assert-IsElevated 1.2.3
+```
+
+It will return nothing if the detection failed.
+If you want to see where detection is failing, add the `DevMode` parameter.
+
+**Note**: if your want to see what the variables are set to, take a look at the *Description*.
+
+### EXAMPLE 2
+```
+Invoke-PesterDetect -PesterScriptBlock $sb -PesterScriptBlockParam $params -PublisherProductVersion $ppv -DevMode
+```
+
+This will the pass with verbose output.
+
+```text
+Pester v5.3.3
+
+Starting discovery in 1 files.
+Discovery found 1 tests in 25ms.
+Running tests.
+Describing Assert-IsElevated
+  [+] Return Boolean 26ms (15ms|11ms)
+Tests completed in 174ms
+Tests Passed: 1, Failed: 0, Skipped: 0 NotRun: 0
+Detection SUCCESSFUL: VertigoRay Assert-IsElevated 1.2.3
+```
+
+**Note**: if your want to see what the variables are set to, take a look at the *Description*.
+
+### EXAMPLE 3
+```
+Invoke-PesterDetect -PesterScriptBlock $sb -PesterScriptBlockParam @{ FunctionName = 'This-DoesNotExist' } -PublisherProductVersion $ppv -DevMode
+```
+
+This will fail with verbose output.
+This is useful in development, but you wouldn't want to send this to production.
+The reason is described in the `DevMode` parameter section.
+
+```text
+Pester v5.4.0
+
+Starting discovery in 1 files.
+Discovery found 1 tests in 48ms.
+Running tests.
+Describing This-DoesNotExist
+  [-] Return Boolean 250ms (241ms|9ms)
+   Expected no exception to be thrown, but an exception "The term 'This-DoesNotExist' is not recognized as the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again." was thrown from line:12 char:19
+       +                 & $FunctionName | Should -BeOfType 'System.Boolean'
+       +                   ~~~~~~~~~~~~~.
+   at } | Should -Not -Throw, :13
+   at \<ScriptBlock>, \<No file>:11
+Tests completed in 593ms
+Tests Passed: 0, Failed: 1, Skipped: 0 NotRun: 0
+WARNING: [DEV MODE] Detection FAILED: VertigoRay Assert-IsElevated 1.2.3
+```
+
+**Note**: if your want to see what the variables are set to, take a look at the *Description*.
+
+## PARAMETERS
+
+### -PesterScriptBlock
+Pass in a ScriptBlock that contains a fully functional Pester  test.
+Here's a simple example of creating the ScriptBlock:
+
+```powershell
+$sb = {
+    Describe 'Assert-IsElevated' {
+        It 'Return Boolean' {
+            {
+                Assert-IsElevated | Should -BeOfType 'System.Boolean'
+            } | Should -Not -Throw
+        }
+    }
+}
+Invoke-PesterDetect -PesterScriptBlock $sb
+```
+
+```yaml
+Type: System.Management.Automation.ScriptBlock
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PesterScriptBlockParam
+This allows you to pass parameters into your ScriptBlock.
+Here's a simple example of creating the ScriptBlock with a parameter and passing a value into it.
+This PowerShell code is functionally identical to the code in the `PesterScriptBlock` parameter.:
+
+```powershell
+$sb = {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]
+        $FunctionName
+    )
+
+    Describe $FunctionName {
+        It 'Return Boolean' {
+            {
+                & $FunctionName | Should -BeOfType 'System.Boolean'
+            } | Should -Not -Throw
+        }
+    }
+}
+$params = @{
+    FunctionName = 'Assert-IsElevated'
+}
+Invoke-PesterDetect -PesterScriptBlock $sb -PesterScriptBlockParam $params
+```
+
+```yaml
+Type: System.Collections.Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: @{}
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PublisherProductVersion
+This a string containing the Publisher, Product, and Version separated by spaces.
+
+```powershell
+$PublisherProductVersion = "$($settings.Publisher) $($settings.Product) $($settings.Version)"
+```
+
+Really, you can provide whatever you want here, whatever you provide will be put on the end of a successful detection message.
+For example, if you set this to "Peanut Brittle" because you think it's amusing, your successful detection message will be:
+
+> Detection SUCCESSFUL: Peanut Brittle
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: :)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DevMode
+This script allows additional output when you're in you development environment.
+This is important to address because detections scripts have [very strict StdOut requirements](https://learn.microsoft.com/en-us/previous-versions/system-center/system-center-2012-R2/gg682159(v=technet.10)#to-use-a-custom-script-to-determine-the-presence-of-a-deployment-type).
+
+```powershell
+$devMode = if ($MyInvocation.MyCommand.Name -eq 'detect.ps1') { $true } else { $false }
+```
+
+This example assumes that in your development environment, you've named your detections script `detect.ps1`.
+This is the InvocationName when we running the dev version of the script, like in Windows Sandbox.
+When SCCM calls detection, the detection script is put in a file named as a guid.
+    i.e.
+fae94777-2c0d-4dd0-94f0-407f7cd07858.ps1
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
 
 ***
 
@@ -1939,7 +2443,7 @@ Invoke-RedstoneRegistryTakeOwnership [[-RootKey] <String>] [-Key] <String> [[-Si
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -2012,13 +2516,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
+`System.Boolean`
 ## NOTES
 Ref: https://stackoverflow.com/a/35843420/17552750
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneregistrytakeownership](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstoneregistrytakeownership)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-registrytakeownership](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-registrytakeownership)
 
 
 ***
@@ -2062,14 +2566,14 @@ This function has been vetted for several years, but if you run into issues, try
 
 ### EXAMPLE 1
 ```
-$result = Invoke-RedstoneRun """${firefox_setup_exe}"" /INI=""${ini}"""
+$result = Invoke-Run """${firefox_setup_exe}"" /INI=""${ini}"""
 ```
 
 Use `Cmd` parameter
 
 ### EXAMPLE 2
 ```
-$result = Invoke-RedstoneRun -FilePath $firefox_setup_exe -ArgumentList @("/INI=""${ini}""")
+$result = Invoke-Run -FilePath $firefox_setup_exe -ArgumentList @("/INI=""${ini}""")
 ```
 
 Use `FilePath` and `ArgumentList` parameters
@@ -2241,14 +2745,210 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
-
-### [hashtable]
+`[hashtable]`
 ## NOTES
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonerun](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-redstonerun)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-run](https://github.com/VertigoRay/PSRedstone/wiki/Functions#invoke-run)
 
+
+***
+
+# Invoke-RedstoneTouch
+
+Touch - change file timestamps.
+
+## SYNTAX
+
+### Now (Default)
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-NoCreate] [-PassThru] [<CommonParameters>]
+```
+
+### ReferenceWriteTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-NoCreate] [-WriteTimeOnly] [-Reference <FileInfo>] [-PassThru]
+ [<CommonParameters>]
+```
+
+### ReferenceAccessTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-AccessTimeOnly] [-NoCreate] [-Reference <FileInfo>] [-PassThru]
+ [<CommonParameters>]
+```
+
+### DateWriteTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-NoCreate] [-Date <DateTime>] [-WriteTimeOnly] [-PassThru]
+ [<CommonParameters>]
+```
+
+### DateAccessTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-AccessTimeOnly] [-NoCreate] [-Date <DateTime>] [-PassThru]
+ [<CommonParameters>]
+```
+
+### NowWriteTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-NoCreate] [-WriteTimeOnly] [-PassThru] [<CommonParameters>]
+```
+
+### NowAccessTimeOnly
+```
+Invoke-RedstoneTouch [-Path] <FileInfo[]> [-AccessTimeOnly] [-NoCreate] [-PassThru] [<CommonParameters>]
+```
+
+## DESCRIPTION
+Update the access and modification times of the Path to the current time.
+A path argument that does not exist is created empty, unless -c or is supplied.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Invoke-Touch 'C:\Temp\foo.txt'
+```
+
+Update the access and modification times of `foo.txt` to the current time.
+
+### EXAMPLE 2
+```
+Get-ChildItem $env:Temp -File | Invoke-Touch
+```
+
+Update the access and modification times of all files in the temp directory to the current time.
+Not specifying the `-File` parameter may cause directories to be passed in; this will cause a `ParameterBindingException` to be thrown.
+
+### EXAMPLE 3
+```
+Get-ChildItem $env:Temp -File | Invoke-Touch -PassThru | Invoke-MoreActions
+```
+
+Update the access and modification times of all files in the temp directory to the current time and pass the file info through on the pipeline.
+Not specifying the `-File` parameter may cause directories to be passed in; this will cause a `ParameterBindingException` to be thrown.
+
+## PARAMETERS
+
+### -Path
+Specifies a path to a file.
+
+```yaml
+Type: System.IO.FileInfo[]
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -AccessTimeOnly
+Change only the access time.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: ReferenceAccessTimeOnly, DateAccessTimeOnly, NowAccessTimeOnly
+Aliases: a
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoCreate
+Do not create any files.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: c
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Date
+Use instead of current time.
+
+```yaml
+Type: System.DateTime
+Parameter Sets: DateWriteTimeOnly, DateAccessTimeOnly
+Aliases: d
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WriteTimeOnly
+Change only the modification time.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: ReferenceWriteTimeOnly, DateWriteTimeOnly, NowWriteTimeOnly
+Aliases: m
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Reference
+Use this file's times instead of current time.
+
+```yaml
+Type: System.IO.FileInfo
+Parameter Sets: ReferenceWriteTimeOnly, ReferenceAccessTimeOnly
+Aliases: r
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PassThru
+Return the IO.FileInfo for the *touched* file.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+`System.IO.FileInfo`
+## NOTES
+Ref:
+
+- [touch - Linux Manual Page](https://man7.org/linux/man-pages/man1/touch.1.html)
+
+## RELATED LINKS
 
 ***
 
@@ -2270,7 +2970,7 @@ Mount-RedstoneWim [-ImagePath] <FileInfo> [[-MountPath] <DirectoryInfo>] [-Image
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -2347,15 +3047,14 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### System.IO.DirectoryInfo
 
 ## OUTPUTS
-
-### System.Object
+`System.IO.DirectoryInfo`
 ## NOTES
 
 ## RELATED LINKS
 
 ***
 
-# New-Redstone
+# New-RedstoneRedstone
 
 Create a RedStone Class.
 
@@ -2363,18 +3062,18 @@ Create a RedStone Class.
 
 ### NoParams (Default)
 ```
-New-Redstone [<CommonParameters>]
+New-RedstoneRedstone [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### SettingsJson
 ```
-New-Redstone [-SettingsJson] <FileInfo> [<CommonParameters>]
+New-RedstoneRedstone [-SettingsJson] <FileInfo> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ManuallyDefined
 ```
-New-Redstone [-Publisher] <String> [-Product] <String> [-Version] <String> [-Action] <String>
- [<CommonParameters>]
+New-RedstoneRedstone [-Publisher] <String> [-Product] <String> [-Version] <String> [-Action] <String> [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -2384,7 +3083,7 @@ Create a Redstone Class with an easy to use function.
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -2475,16 +3174,46 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -WhatIf
+Shows what would happen if the cmdlet runs.
+The cmdlet is not run.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Confirm
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
-
-### `System.Array` with two Values:
-###     1. Redstone. The Redstone class
-###     2. PSObject. The results of parsing the provided settings.json file. Null if parameters supplied.
+``System.Array` with two Values:`
+`    1. Redstone. The Redstone class`
+`    2. PSObject. The results of parsing the provided settings.json file. Null if parameters supplied.`
 ## NOTES
 Allows access to the Redstone class without having to use `Using Module Redstone`.
     - Ref: https://stephanevg.github.io/powershell/class/module/DATA-How-To-Write-powershell-Modules-with-classes/
@@ -2493,6 +3222,184 @@ Allows access to the Redstone class without having to use `Using Module Redstone
 
 [https://github.com/VertigoRay/PSRedstone/wiki/Functions#new-redstone](https://github.com/VertigoRay/PSRedstone/wiki/Functions#new-redstone)
 
+
+***
+
+# New-RedstoneScheduledTaskTriggerLogonRunAsUser
+
+Create Scheduled Task that runs at logon for any user that logs on.
+
+## SYNTAX
+
+```
+New-RedstoneScheduledTaskTriggerLogonRunAsUser [[-TaskName] <String>] [[-Description] <String>]
+ [-Path] <FileInfo> [[-Arguments] <String>] [-WorkingDirectory] <DirectoryInfo> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+## DESCRIPTION
+Create Scheduled Task that runs at logon for any user that logs on.
+This uses the Schedule Service COM Obect because the `ScheduledTasks` module doesn't allow you to set "all users".
+
+For other, less specific sceduled tasks needs, just use the `ScheduledTasks` module.
+There's no reason to replace the work done on that module; this just makes this one thing a little easier.
+
+## EXAMPLES
+
+### Example 1
+```powershell
+PS C:> {{ Add example code here }}
+```
+
+{{ Add example description here }}
+
+## PARAMETERS
+
+### -TaskName
+The name of the task.
+If this value is NULL, the task will be registered in the root task folder and the task name will be a GUID value created by the Task Scheduler service.
+
+A task name cannot begin or end with a space character.
+The '.' character cannot be used to specify the current task folder and the '..' characters cannot be used to specify the parent task folder in the path.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Description
+Sets the description of the task.
+
+- [Description](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iregistrationinfo-put_description)
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Path
+Sets the path to an executable file.
+
+- [Path](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-get_path)
+
+```yaml
+Type: System.IO.FileInfo
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Arguments
+Sets the arguments associated with the command-line operation.
+
+- [Arguments](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-put_arguments)
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WorkingDirectory
+Sets the directory that contains either the executable file or the files that are used by the executable file.
+
+- [WorkingDirectory](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-put_workingdirectory)
+
+```yaml
+Type: System.IO.DirectoryInfo
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 5
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WhatIf
+Shows what would happen if the cmdlet runs.
+The cmdlet is not run.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Confirm
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+`System.Void`
+## NOTES
+- [Triggers Create](https://learn.microsoft.com/en-us/windows/win32/taskschd/triggercollection-create#parameters):
+  - `TASK_TRIGGER_LOGON` (9): Triggers the task when a specific user logs on.
+- [Actions Create](https://learn.microsoft.com/en-us/windows/win32/taskschd/actioncollection-create#parameters):
+  - `TASK_ACTION_EXEC` (0): The action performs a command-line operation. For example, the action could run a script, launch an executable, or, if the name of a document is provided, find its associated application and launch the application with the document.
+    - [ExecAction](https://learn.microsoft.com/en-us/windows/win32/taskschd/execaction):
+      - [Path](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-get_path): Sets the path to an executable file.
+      - [Arguments](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-put_arguments): Sets the arguments associated with the command-line operation.
+      - [WorkingDirectory](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iexecaction-put_workingdirectory): Sets the directory that contains either the executable file or the files that are used by the executable file.
+- [RegisterTaskDefinition](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition): `TASK_LOGON_INTERACTIVE_TOKEN_OR_PASSWORD` (6)
+  - [Path](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition#parameters): *See TaskName parameter description.*
+  - [Definition](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition#parameters): The definition of the registered task.
+  - [Flags](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/ne-taskschd-task_creation#constants): 6
+    - `TASK_CREATE` (*0x2*): The Task Scheduler service registers the task as a new task.
+    - `TASK_UPDATE` (*0x4*): The Task Scheduler service registers the task as an updated version of an existing task. When a task with a registration trigger is updated, the task will execute after the update occurs.
+  - [UserId](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition#parameters): The user credentials used to register the task. If present, these credentials take priority over the credentials specified in the task definition object pointed to by the Definition parameter.
+  - [LogonType](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition#parameters): Defines what logon technique is used to run the registered task.
+    - `TASK_LOGON_GROUP` (4): Group activation. The groupId field specifies the group.
+
+## RELATED LINKS
 
 ***
 
@@ -2514,7 +3421,7 @@ New-RedstoneWim [-ImagePath] <FileInfo> [-CapturePath] <DirectoryInfo> [-Name] <
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -2620,8 +3527,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### None
 
 ## OUTPUTS
-
-### System.Object
+`System.Void`
 ## NOTES
 
 ## RELATED LINKS
@@ -2635,7 +3541,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ```
 Set-RedstoneRegsitryKeyPermissions [[-RootKey] <String>] [[-Key] <String>] [[-Sid] <SecurityIdentifier>]
- [[-Recurse] <Boolean>] [[-RecurseLevel] <Int32>] [<CommonParameters>]
+ [[-Recurse] <Boolean>] [[-RecurseLevel] <Int32>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -2645,7 +3551,7 @@ Set-RedstoneRegsitryKeyPermissions [[-RootKey] <String>] [[-Key] <String>] [[-Si
 
 ### Example 1
 ```powershell
-PS C:\> {{ Add example code here }}
+PS C:> {{ Add example code here }}
 ```
 
 {{ Add example description here }}
@@ -2727,17 +3633,149 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -WhatIf
+Shows what would happen if the cmdlet runs.
+The cmdlet is not run.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Confirm
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
-
+`System.Void`
 ## NOTES
 Ref: https://stackoverflow.com/a/35843420/17552750
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-redstoneregsitrykeypermissions](https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-redstoneregsitrykeypermissions)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-regsitrykeypermissions](https://github.com/VertigoRay/PSRedstone/wiki/Functions#set-regsitrykeypermissions)
 
+
+***
+
+# Show-RedstoneToastNotification
+
+
+## SYNTAX
+
+```
+Show-RedstoneToastNotification [-ToastNotifier] <String> [-ToastTitle] <String> [-ToastText] <String>
+ [<CommonParameters>]
+```
+
+## DESCRIPTION
+{{ Fill in the Description }}
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Show-ToastNotification @toastNotification
+```
+
+This displays a toast notification.
+
+```powershell
+if ($ScheduleJob) { $jobTimespan = New-TimeSpan -Start ([datetime]::Now) -End $ScheduleJob }
+if ($ScheduleReboot) { $rebootTimespan = New-TimeSpan -Start ([datetime]::Now) -End $ScheduleReboot }
+
+$toastNotification  = @{
+    ToastNotifier = 'Tech Solutions: Endpoint Solutions Engineering'
+    ToastTitle = 'Windows Update'
+    ToastText =  'This computer is overdue for {0} Windows Update{1} and the time threshold has exceeded.
+{2} being forced on your system {3}.{4}' -f @(
+        $updateCount
+        $(if ($updateCount -gt 1) { 's' } else { $null })
+        $(if ($updateCount -eq 1) { 'Updates are' } else { 'The update is' })
+        $(if ($ScheduleJob) { 'on {0}' -f $ScheduleJob } else { 'now' })
+        $(if ($ScheduleReboot) { ' Reboot will occur on {0}.' -f $ScheduleReboot } else { $null })
+    )
+}
+
+Show-ToastNotification @toastNotification
+```
+
+## PARAMETERS
+
+### -ToastNotifier
+{{ Fill ToastNotifier Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ToastTitle
+{{ Fill ToastTitle Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ToastText
+{{ Fill ToastText Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
