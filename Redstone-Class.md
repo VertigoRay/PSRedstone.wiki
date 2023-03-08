@@ -77,3 +77,53 @@ This is the start of our install script, `install.ps1`:
 $redstone, $settings = New-Redstone
 #endregion Redstone Block
 ```
+
+## Env
+
+Redstone Env contains calculated versions of environment variables.
+It gives you what you likely want from the environment variable without worrying if the process you're in is 32 or 64 bit or if the OS is 32 or 64 bit.
+Here are values for each situation:
+
+- 64-bit process:
+  - `CommonProgramFiles`: `C:\Program Files\Common Files`
+  - `CommonProgramFiles(x86)`: `C:\Program Files (x86)\Common Files`
+  - `PROCESSOR_ARCHITECTURE`: `AMD64`
+  - `ProgramFiles`: `C:\Program Files`
+  - `ProgramFiles(x86)`: `C:\Program Files (x86)`
+  - `System32`: `C:\WINDOWS\System32`
+  - `SysWOW64`: `C:\WINDOWS\SysWOW64`
+- 32-bit process on 64-bit OS:
+  - `CommonProgramFiles`: `C:\Program Files\Common Files`
+  - `CommonProgramFiles(x86)`: `C:\Program Files (x86)\Common Files`
+  - `PROCESSOR_ARCHITECTURE`: `AMD64`
+  - `ProgramFiles`: `C:\Program Files`
+  - `ProgramFiles(x86)`: `C:\Program Files (x86)`
+  - `System32`: `C:\WINDOWS\SysNative`
+  - `SysWOW64`: `C:\WINDOWS\SysWOW64`
+- 32-bit OS:
+  - `CommonProgramFiles`: `C:\Program Files\Common Files`
+  - `CommonProgramFiles(x86)`: `C:\Program Files\Common Files`
+  - `PROCESSOR_ARCHITECTURE`: `x86`
+  - `ProgramFiles`: `C:\Program Files`
+  - `ProgramFiles(x86)`: `C:\Program Files`
+  - `System32`: `C:\WINDOWS\System32`
+  - `SysWOW64`: `C:\WINDOWS\System32`
+
+If you want the process/OS dependent values, just use `$env:`.
+This saves you from having to do an `if` statement like this:
+
+```powershell
+if ([System.Environment]::Is64BitOperatingSystem) {
+    # x64 OS
+    if ([System.Environment]::Is64BitProcess) {
+        # x64 Process
+        $arch = $env:PROCESSOR_ARCHITECTURE
+    } else {
+        # Running as x86 on x64 OS
+        $arch = $env:PROCESSOR_ARCHITEW6432
+    }
+} else {
+    # x86 OS
+    $arch = $env:PROCESSOR_ARCHITECTURE
+}
+```
