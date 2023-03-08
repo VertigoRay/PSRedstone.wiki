@@ -109,7 +109,6 @@ Here are values for each situation:
   - `System32`: `C:\WINDOWS\System32`
   - `SysWOW64`: `C:\WINDOWS\System32`
 
-If you want the process/OS dependent values, just use `$env:`.
 This saves you from having to do an `if` statement like this:
 
 ```powershell
@@ -127,3 +126,5 @@ if ([System.Environment]::Is64BitOperatingSystem) {
     $arch = $env:PROCESSOR_ARCHITECTURE
 }
 ```
+
+If you want the process/OS dependent values, just use `$env:`.
