@@ -128,6 +128,80 @@ if ([System.Environment]::Is64BitOperatingSystem) {
 
 If you want the process/OS dependent values, just use `$env:`.
 
+## OS
+
+```powershell
+PS > $redstone.OS
+
+Name                           Value
+----                           -----
+IsServerOS                     False
+MachineDNSDomain
+ProductType                    1
+Name                           Microsoft Windows 10 Enterprise|C:\Windows|\Device\Harddisk0\Partition2
+IsWorkStationOS                True
+MachineWorkgroup               WORKGROUP
+Is64BitProcess                 True
+IsDomainControllerOS           False
+LogonServer
+ServicePack
+ProductTypeName                Workstation
+MachineDomainController
+Version                        10.0.19041.0
+UserDomain                     WORKGROUP
+IsMachinePartOfDomain          False
+MachineADDomain
+ShorterName                    Windows 10
+Is64BitOperatingSystem         True
+Is64BitProcessor               True
+ShortName                      Windows 10 Enterprise
+UserDNSDomain
+```
+
+## ProfileList
+
+```powershell
+PS > $redstone.ProfileList
+
+Name                           Value
+----                           -----
+ProfilesDirectory              C:\Users
+ProgramData                    C:\ProgramData
+Profiles                       {System.Collections.Hashtable, System.Collections.Hashtable, System.Collections.Hashtable, System.Collections.Hashtable...}
+Default                        C:\Users\Default
+Public                         C:\Users\Public
+
+
+PS > $redstone.ProfileList.Profiles
+
+Name                           Value
+----                           -----
+Username                       SYSTEM
+Path                           C:\Windows\system32\config\systemprofile
+Domain                         NT AUTHORITY
+SID                            S-1-5-18
+Username                       LOCAL SERVICE
+Path                           C:\Windows\ServiceProfiles\LocalService
+Domain                         NT AUTHORITY
+SID                            S-1-5-19
+Username                       NETWORK SERVICE
+Path                           C:\Windows\ServiceProfiles\NetworkService
+Domain                         NT AUTHORITY
+SID                            S-1-5-20
+Username                       WDAGUtilityAccount
+Path                           C:\Users\WDAGUtilityAccount
+Domain                         A6FB6907-F9CA-4
+SID                            S-1-5-21-2047949552-857980807-821054962-504
+Username                       ContainerAdministrator
+Path                           C:\Users\ContainerAdministrator
+Domain                         User Manager
+SID                            S-1-5-93-2-1
+Username                       ContainerUser
+Path                           C:\Users\ContainerUser
+Domain                         User Manager
+SID                            S-1-5-93-2-2
+```
+
 ## Settings
 
 If an override is allowed via a Registry value, the same override can be done via an environment variable.
@@ -168,7 +242,7 @@ There's a fundamental flaw that I haven't addressed yet.
 If there's a value and sub-key with the same name at the same key level, the sub-key won't be processed.
 
 There's a `GetVar` function that is purely designed to make things easier when getting a Var using a path in string form.
-It has the added benefit of returnin a provided default value if the path doesn't exist.
+It has the added benefit of returning a provided default value if the path doesn't exist.
 
 Here's an example `Vars` structure:
 
@@ -219,6 +293,10 @@ $redstone.GetVar('Thing2.This4', 'nope')
 # Returns: 'nope'
 
 $redstone.GetVar('Thing2.This2.That4', 'nope')
+# Returns: $null
+
+# GetVar() is just shorthand for Get-RedstoneHashtableValue:
+Get-RedstoneHashtableValue -Hashtable $redstone.Vars -Path 'Thing2.This2.That4' -Default 'nope'
 # Returns: $null
 ```
 
