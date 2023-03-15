@@ -159,7 +159,7 @@ You can see all overriddable settings by exploring the *Redstone* class.
 
 ## Vars
 
-*Redstone* Vars (aka *PrivateVars* in a former adaptation) contains [organizational-specific](#org), [publisher-specific](#publisher), and [product-specific](#product) variables that you define in the Windows registry.
+*Redstone* Vars (aka *PrivateVars* in a former life) contains [organizational-specific](#org), [publisher-specific](#publisher), and [product-specific](#product) variables that you define in the Windows registry.
 This is hierachal meaning that the settings applied in the order mentioned in the previous sentence.
 If a settings with the same name is applied in both Org and Product, then the Product one is used.
 Don't worry, you can still access all of the Vars in `$redstone.Settings`.
@@ -246,9 +246,9 @@ $redstone.GetVar('Thing2.This2.That4', 'nope')
 
 - Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\Org`
   - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\Org`.
-- Override Environment Variable: `PSRedstoneRegistryKeyOrg`
+- Override: `RegistryKeyOrg`
 - Recurse: `$true`
-  - Override: Key `RegistryKeyOrgRecurse`; Env: `RegistryKeyOrgRecurse`
+  - Override: Key `RegistryKeyOrgRecurse`
 
 I expect *Org* to be a relatively simple/flat key.
 While there may be more things there, in my org I only care about the root of that key.
@@ -262,14 +262,14 @@ However, I didn't want to force my design decisions on you, so I gave you the ab
 - Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\${Publisher}`
   - The `$Publisher` is defined in [settings](#the-settings-json-file) or during [instantiation](#instantiating-redstone).
   - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\${Publisher}`.
-- Override Environment Variable: `PSRedstoneRegistryKeyPublisher`
+- Override: `RegistryKeyPublisherParent`
 - Recurse: `$false`
   - Override: `RegistryKeyPublisherRecurse`
 
 I expect *Publisher* to be a relatively simple/flat key.
 While there may be more things there, on my endpoints the subkeys are the [products](#product).
 
-It looks something like this for `Microsoft` and `VMware`:
+The registry keys may look something like this for `Microsoft` and `VMware`:
 
 - `HKEY_LOCAL_MACHINE\SOFTWARE\MyOrg\Software\`
   - `Microsoft`
@@ -282,14 +282,14 @@ However, I didn't want to force my design decisions on you, so I gave you the ab
 - Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\${Publisher}\${Product}`
   - The `$Publisher` and `$Product` are defined in [settings](#the-settings-json-file) or during [instantiation](#instantiating-redstone).
   - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\${Publisher}\${Product}`.
-- Override Environment Variable: `PSRedstoneRegistryKeyProduct`
+- Override: `RegistryKeyProductParent`
 - Recurse: `$true`
   - Override: `RegistryKeyProductRecurse`
 
 I expect *Product* to be the deepest key.
 So, if you have sub-keys here you likely want them.
 
-It looks something like this for `Microsoft VS Code` and `VMware Horizon Client`:
+The registry keys may look something like this for `Microsoft VS Code` and `VMware Horizon Client`:
 
 - `HKEY_LOCAL_MACHINE\SOFTWARE\MyOrg\Software\`
   - `Microsoft`
