@@ -13,7 +13,6 @@ You just need to provide a `settings.json` and a *Redstone Block* ( ͡° ͜ʖ ͡
 
 If *Redstone* is instantiated with no parameters, [a `settings.json`](#the-settings-json-file) must exist.
 The parameters and data in the `settings.json` are just used to make some decisions easier.
-For example, 
 
 ## The Settings JSON File
 
@@ -80,7 +79,7 @@ $redstone, $settings = New-Redstone
 
 ## Env
 
-Redstone Env contains calculated versions of environment variables.
+*Redstone* Env contains calculated versions of environment variables.
 It gives you what you likely want from the environment variable without worrying if the process you're in is 32 or 64 bit or if the OS is 32 or 64 bit.
 Here are values for each situation:
 
@@ -128,3 +127,174 @@ if ([System.Environment]::Is64BitOperatingSystem) {
 ```
 
 If you want the process/OS dependent values, just use `$env:`.
+
+## Settings
+
+If an override is allowed via a Registry value, the same override can be done via an environment variable.
+Just prepend the environment variable with `PSRedstone`.
+
+For example:
+
+Override [KeyRoot](#keyroot):
+
+- Registry: `RegistryKeyRoot`
+- Environment: `PSRedstoneRegistryKeyRoot`
+
+### Registry
+
+This setting stores important registry keys.
+All of these, including the `KeyRoot`, can be overridden in the registry.
+All of these can be overridden with an environment variable.
+Overrides via an environment variable take precedence over the registry.
+
+#### KeyRoot
+
+- Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone`
+- Override Environment Variable: `PSRedstoneRegistryKeyRoot`
+
+The location where *PSRedstone* core settings are configured.
+If you override this setting, then it affects where all other settings are pulled from.
+If nothing is overridden here than all default configurations are used.
+You can see all overriddable settings by exploring the *Redstone* class.
+
+## Vars
+
+*Redstone* Vars contains [organizational-specific](#org), [publisher-specific](#publisher), and [product-specific](#product) variables that you define in the Windows registry.
+This is hierachal meaning that the settings applied in the order mentioned in the previous sentence.
+If a settings with the same name is applied in both Org and Product, then the Product one is used.
+Don't worry, you can still access all of the Vars in `$redstone.Settings`.
+
+There's a fundamental flaw that I haven't addressed yet.
+If there's a value and sub-key with the same name at the same key level, the sub-key won't be processed.
+
+There's a `GetVar` function that is purely designed to make things easier when getting a Var using a path in string form.
+It has the added benefit of returnin a provided default value if the path doesn't exist.
+
+Here's an example `Vars` structure:
+
+```powershell
+$redstone.Vars = @{
+    Thing1 = 1
+    Thing2 = @{
+        This1 = 21
+        This2 = @{
+            That1 = 221
+            That2 = 222
+            That3 = 223
+            That4 = $null
+        }
+        This3 = 23
+    }
+    Thing3 = 3
+```
+
+Here's some examples of pulling data out of `Vars`:
+
+```powershell
+$redstone.Vars.Thing1
+# Returns: 1
+
+$redstone.Vars.Thing2.This2.That1
+# Returns: 221
+
+$redstone.Vars.Thing2.This4
+# Returns: $null
+
+$redstone.Vars.Thing2.This2.That4
+# Returns: $null
+
+$redstone.GetVar('Thing1')
+# Returns: 1
+
+$redstone.GetVar('Thing2.This2.That1')
+# Returns: 221
+
+$redstone.GetVar('Thing2.This4')
+# Returns: $null
+
+$redstone.GetVar('Thing2.This2.That4')
+# Returns: $null
+
+$redstone.GetVar('Thing2.This4', 'nope')
+# Returns: 'nope'
+
+$redstone.GetVar('Thing2.This2.That4', 'nope')
+# Returns: $null
+```
+
+<details>
+    <summary>What if I want to use <code>GetVar</code> to access a registry value with a dot?</summary>
+
+> Don't use `GetVar`.
+>
+> ```powershell
+> $valueWithDots = $redstone.Vars.'Value.With.Dots'
+> ```
+>
+> If you're wanting to use the default value feature, you'll just have to write the logic yourself:
+>
+> ```powershell
+> $valueWithDots = if ($redstone.Vars.Keys -contains 'Value.With.Dots') {
+>    $redstone.Vars.'Value.With.Dots'
+> } else {
+>    'Default Value'
+> }
+> ```
+</details>
+
+### Org
+
+- Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\Org`
+  - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\Org`.
+- Override Environment Variable: `PSRedstoneRegistryKeyOrg`
+- Recurse: `$true`
+  - Override: Key `RegistryKeyOrgRecurse`; Env: `RegistryKeyOrgRecurse`
+
+I expect *Org* to be a relatively simple/flat key.
+While there may be more things there, in my org I only care about the root of that key.
+
+- `HKEY_LOCAL_MACHINE\SOFTWARE\MyOrg`
+
+However, I didn't want to force my design decisions on you, so I gave you the ability to override recursiveness.
+
+### Publisher
+
+- Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\${Publisher}`
+  - The `$Publisher` is defined in [settings](#the-settings-json-file) or during [instantiation](#instantiating-redstone).
+  - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\${Publisher}`.
+- Override Environment Variable: `PSRedstoneRegistryKeyPublisher`
+- Recurse: `$false`
+  - Override: `RegistryKeyPublisherRecurse`
+
+I expect *Publisher* to be a relatively simple/flat key.
+While there may be more things there, on my endpoints the subkeys are the [products](#product).
+
+It looks something like this for `Microsoft` and `VMware`:
+
+- `HKEY_LOCAL_MACHINE\SOFTWARE\MyOrg\Software\`
+  - `Microsoft`
+  - `VMware`
+
+However, I didn't want to force my design decisions on you, so I gave you the ability to override recursiveness.
+
+### Product
+
+- Default Value: `HKEY_LOCAL_MACHINE\SOFTWARE\com.github.VertigoRay\PSRedstone\${Publisher}\${Product}`
+  - The `$Publisher` and `$Product` are defined in [settings](#the-settings-json-file) or during [instantiation](#instantiating-redstone).
+  - If [KeyRoot](#keyroot) has been overridden than this becomes `${KeyRoot}\${Publisher}\${Product}`.
+- Override Environment Variable: `PSRedstoneRegistryKeyProduct`
+- Recurse: `$true`
+  - Override: `RegistryKeyProductRecurse`
+
+I expect *Product* to be the deepest key.
+So, if you have sub-keys here you likely want them.
+
+It looks something like this for `Microsoft VS Code` and `VMware Horizon Client`:
+
+- `HKEY_LOCAL_MACHINE\SOFTWARE\MyOrg\Software\`
+  - `Microsoft`
+    - `VS Code`
+  - `VMware`
+    - `Horizon Client`
+
+However, I didn't want to force my design decisions on you, so I gave you the ability to override recursiveness.
