@@ -159,7 +159,7 @@ You can see all overriddable settings by exploring the *Redstone* class.
 
 ## Vars
 
-*Redstone* Vars contains [organizational-specific](#org), [publisher-specific](#publisher), and [product-specific](#product) variables that you define in the Windows registry.
+*Redstone* Vars (aka *PrivateVars* in a former adaptation) contains [organizational-specific](#org), [publisher-specific](#publisher), and [product-specific](#product) variables that you define in the Windows registry.
 This is hierachal meaning that the settings applied in the order mentioned in the previous sentence.
 If a settings with the same name is applied in both Org and Product, then the Product one is used.
 Don't worry, you can still access all of the Vars in `$redstone.Settings`.
