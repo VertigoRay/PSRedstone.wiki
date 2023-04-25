@@ -1,4 +1,4 @@
-﻿PSRedstone `2023.2.26.216` functions are fully documented in this article.
+﻿PSRedstone `2023.4.25.235` functions are fully documented in this article.
 This article has been made availble for your convenience and for easy searching.
 The same information is availble using the [`Get-Help`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help) function in PowerShell.
 The sections of this document have been automatically generated with [platyPS](https://github.com/PowerShell/platyPS) and glued together into a single document.
@@ -9,15 +9,20 @@ To review documentation for a previous version of *PSRedstone*, [review the hist
 - [Assert-RedstoneIsElevated](#assert-redstoneiselevated)
 - [Assert-RedstoneIsMutexAvailable](#assert-redstoneismutexavailable)
 - [Assert-RedstoneIsNonInteractiveShell](#assert-redstoneisnoninteractiveshell)
+- [Close-RedstoneProgram](#close-redstoneprogram)
+- [Dismount-RedstoneRegistryHive](#dismount-redstoneregistryhive)
 - [Dismount-RedstoneWim](#dismount-redstonewim)
 - [Get-RedstoneExeFileInfo](#get-redstoneexefileinfo)
+- [Get-RedstoneHashtableValue](#get-redstonehashtablevalue)
 - [Get-RedstoneInstalledApplication](#get-redstoneinstalledapplication)
 - [Get-RedstoneMsiExitCodeMessage](#get-redstonemsiexitcodemessage)
 - [Get-RedstoneMsiTableProperty](#get-redstonemsitableproperty)
-- [Get-RedstoneRecursiveRegistryKey](#get-redstonerecursiveregistrykey)
+- [Get-RedstoneRegistryKeyAsArray](#get-redstoneregistrykeyasarray)
+- [Get-RedstoneRegistryKeyAsHashtable](#get-redstoneregistrykeyashashtable)
 - [Get-RedstoneRegistryValueDoNotExpandEnvironmentName](#get-redstoneregistryvaluedonotexpandenvironmentname)
 - [Get-RedstoneRegistryValueOrDefault](#get-redstoneregistryvalueordefault)
 - [Get-RedstoneTranslatedErrorCode](#get-redstonetranslatederrorcode)
+- [Get-RedstoneUserProfiles](#get-redstoneuserprofiles)
 - [Install-RedstoneWindowsUpdateAdv](#install-redstonewindowsupdateadv)
 - [Invoke-RedstoneCmd](#invoke-redstonecmd)
 - [Invoke-RedstoneDownload](#invoke-redstonedownload)
@@ -29,12 +34,15 @@ To review documentation for a previous version of *PSRedstone*, [review the hist
 - [Invoke-RedstoneRegistryTakeOwnership](#invoke-redstoneregistrytakeownership)
 - [Invoke-RedstoneRun](#invoke-redstonerun)
 - [Invoke-RedstoneTouch](#invoke-redstonetouch)
+- [Mount-RedstoneRegistryHive](#mount-redstoneregistryhive)
 - [Mount-RedstoneWim](#mount-redstonewim)
 - [New-RedstoneRedstone](#new-redstoneredstone)
 - [New-RedstoneScheduledTaskTriggerLogonRunAsUser](#new-redstonescheduledtasktriggerlogonrunasuser)
 - [New-RedstoneWim](#new-redstonewim)
+- [Set-RedstoneRegistryHiveItemProperty](#set-redstoneregistryhiveitemproperty)
 - [Set-RedstoneRegsitryKeyPermissions](#set-redstoneregsitrykeypermissions)
 - [Show-RedstoneToastNotification](#show-redstonetoastnotification)
+- [Stop-RedstoneProcessTree](#stop-redstoneprocesstree)
 
 
 ***
@@ -214,6 +222,131 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ***
 
+# Close-RedstoneProgram
+
+Close the supplied process.
+
+## SYNTAX
+
+```
+Close-RedstoneProgram [-Process] <Process> [[-SleepSeconds] <Int32>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+The supplied process is expected to be a program and have a visible window.
+This function will attempt to safely close the window before force killing the process.
+It's a little safer than just doing a `Stop-Process -Force`.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Get-Process code | Close-Program
+```
+
+### EXAMPLE 2
+```
+$codes = Get-Process code; $codes | Close-Program -SleepSeconds [math]::Ceiling($codes.Count / 2)
+```
+
+## PARAMETERS
+
+### -Process
+Process to close.
+
+```yaml
+Type: System.Diagnostics.Process
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -SleepSeconds
+The number of seconds to wait after closing the main window before we force kill.
+If passing this in a pipeline, this is per pipeline item; otherwise, it is the wait time for all processes.
+
+```yaml
+Type: System.Int32
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: 1
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
+
+***
+
+# Dismount-RedstoneRegistryHive
+
+Dismount a registry hive.
+
+## SYNTAX
+
+```
+Dismount-RedstoneRegistryHive [[-Hive] <RegistryKey>]
+```
+
+## DESCRIPTION
+Dismount a hive to the registry.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Dismount-RegistryHive -Hive $hive
+```
+
+Where `$hive` was created with:
+
+```powershell
+$hive = Mount-RegistryHive -DefaultUser
+```
+
+## PARAMETERS
+
+### -Hive
+The key object returned from `Mount-RegistryHive`.
+
+```yaml
+Type: Microsoft.Win32.RegistryKey
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+`[void]`
+## NOTES
+
+## RELATED LINKS
+
+***
+
 # Dismount-RedstoneWim
 
 {{ Fill in the Synopsis }}
@@ -221,7 +354,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## SYNTAX
 
 ```
-Dismount-RedstoneWim [[-MountPath] <DirectoryInfo>] [-LogFileF <FileInfo>] [<CommonParameters>]
+Dismount-RedstoneWim [-MountPath] <DirectoryInfo> [-LogFileF <FileInfo>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -239,7 +372,7 @@ PS C:> {{ Add example code here }}
 ## PARAMETERS
 
 ### -LogFileF
-{{ Fill LogFileF Description }}
+Full path for the DISM log with {0} formatter to inject "DISM".
 
 ```yaml
 Type: System.IO.FileInfo
@@ -254,17 +387,17 @@ Accept wildcard characters: False
 ```
 
 ### -MountPath
-Path to one or more locations.
+Path the WIM was mounted.
 
 ```yaml
 Type: System.IO.DirectoryInfo
 Parameter Sets: (All)
 Aliases:
 
-Required: False
+Required: True
 Position: 0
 Default value: None
-Accept pipeline input: True (ByPropertyName, ByValue)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -273,7 +406,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.IO.DirectoryInfo
+### None
 
 ## OUTPUTS
 `System.Void`
@@ -343,6 +476,178 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 
 [https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-exefileinfo](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-exefileinfo)
+
+
+***
+
+# Get-RedstoneHashtableValue
+
+This function is purely designed to make things easier when getting a value from a hashtable using a path in string form.
+
+## SYNTAX
+
+```
+Get-RedstoneHashtableValue [[-Hashtable] <Hashtable>] [[-Path] <String>] [[-Default] <Object>]
+```
+
+## DESCRIPTION
+This function is purely designed to make things easier when getting a value from a hashtable using a path in string form.
+It has the added benefit of returning a provided default value if the path doesn't exist.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Get-HashtableValue -Hashtable $vars -Path 'Thing2.This2.That1' -Default 'nope'
+```
+
+Returns `221` from the following `$vars` hashtable:
+
+```powershell
+$vars = @{
+    Thing1 = 1
+    Thing2 = @{
+        This1 = 21
+        This2 = @{
+            That1 = 221
+            That2 = 222
+            That3 = 223
+            That4 = $null
+        }
+        This3 = 23
+    }
+    Thing3 = 3
+}
+```
+
+### EXAMPLE 2
+```
+Get-HashtableValue -Hashtable $vars -Path 'Thing2.This2.That4' -Default 'nope'
+```
+
+Returns `$null` from the following `$vars` hashtable:
+
+```powershell
+$vars = @{
+    Thing1 = 1
+    Thing2 = @{
+        This1 = 21
+        This2 = @{
+            That1 = 221
+            That2 = 222
+            That3 = 223
+            That4 = $null
+        }
+        This3 = 23
+    }
+    Thing3 = 3
+}
+```
+
+### EXAMPLE 3
+```
+Get-HashtableValue -Hashtable $vars -Path 'Thing2.This4' -Default 'nope'
+```
+
+Returns `"nope"` from the following `$vars` hashtable:
+
+```powershell
+$vars = @{
+    Thing1 = 1
+    Thing2 = @{
+        This1 = 21
+        This2 = @{
+            That1 = 221
+            That2 = 222
+            That3 = 223
+            That4 = $null
+        }
+        This3 = 23
+    }
+    Thing3 = 3
+}
+```
+
+### EXAMPLE 4
+```
+$redstone.GetVar('Thing2.This2.That4', 'nope')
+```
+
+When being used to access `$redstone.Vars` there's a built-in method that calls this function a bit easier.
+Returns `$null` from the following `$redstone.Vars` hashtable:
+
+```powershell
+$redstone.Vars = @{
+    Thing1 = 1
+    Thing2 = @{
+        This1 = 21
+        This2 = @{
+            That1 = 221
+            That2 = 222
+            That3 = 223
+            That4 = $null
+        }
+        This3 = 23
+    }
+    Thing3 = 3
+}
+```
+
+## PARAMETERS
+
+### -Hashtable
+{{ Fill Hashtable Description }}
+
+```yaml
+Type: System.Collections.Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Path
+{{ Fill Path Description }}
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Default
+{{ Fill Default Description }}
+
+```yaml
+Type: System.Object
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-hashtablevalue](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-hashtablevalue)
 
 
 ***
@@ -797,17 +1102,89 @@ This is an internal script function and should typically not be called directly.
 
 ***
 
-# Get-RedstoneRecursiveRegistryKey
+# Get-RedstoneRegistryKeyAsArray
 
+Recursively probe registry key's sub-key's and values and output a sorted array.
 
 ## SYNTAX
 
 ```
-Get-RedstoneRecursiveRegistryKey [-RegPath] <String> [<CommonParameters>]
+Get-RedstoneRegistryKeyAsArray [[-Key] <String>] [[-Hive] <String>]
 ```
 
 ## DESCRIPTION
 Recursively probe registry key's sub-key's and values and output a sorted array.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+Get-RecursiveRegistryKey 'SOFTWARE\Palo Alto Networks\GlobalProtect'
+```
+
+## PARAMETERS
+
+### -Key
+This is the key path within the hive.
+Do not include the Hive itself.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Hive
+This is a top-level node in the registry as defined by [RegistryHive Enum](https://learn.microsoft.com/en-us/dotnet/api/microsoft.win32.registryhive).
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: LocalMachine
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
+
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registrykeyasarray](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registrykeyasarray)
+
+
+***
+
+# Get-RedstoneRegistryKeyAsHashtable
+
+Get the values in a registry key and all sub-keys.
+
+## SYNTAX
+
+```
+Get-RedstoneRegistryKeyAsHashtable [[-Key] <String>] [-Recurse]
+```
+
+## DESCRIPTION
+Get the values in a registry key and all sub-keys.
+This shouldn't be used to pull a massive section of the registry expecting perfect results.
+
+There's a fundamental flaw that I'm unsure how to address with a hashtable.
+If there's a value and sub-key with the same name at the same key level, the sub-key won't be processed.
+Because of this, use this function to only return key sections with known/expected structures.
+Otherwise, consider using [Get-RedstoneRegistryKeyAsArray](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registrykeyasarray).
 
 ## EXAMPLES
 
@@ -820,23 +1197,35 @@ PS C:> {{ Add example code here }}
 
 ## PARAMETERS
 
-### -RegPath
-{{ Fill RegPath Description }}
+### -Key
+{{ Fill Key Description }}
 
 ```yaml
 Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: 1
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+### -Recurse
+{{ Fill Recurse Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ## INPUTS
 
@@ -845,7 +1234,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## RELATED LINKS
 
-[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-recursiveregistrykey](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-recursiveregistrykey)
+[https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registrykeyashashtable](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-registrykeyashashtable)
 
 
 ***
@@ -867,10 +1256,8 @@ Get-RedstoneRegistryValueDoNotExpandEnvironmentName [[-Key] <String>] [[-Value] 
 
 ### EXAMPLE 1
 ```
-Get-RegistryValueDoNotExpandEnvironmentName HKCU:\Thing Foo
+Get-RegistryValueDoNotExpandEnvironmentName 'HKCU:\Thing Foo'
 ```
-
-True
 
 ## PARAMETERS
 
@@ -1116,6 +1503,144 @@ https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.win32exceptio
 
 [https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-translatederrorcode](https://github.com/VertigoRay/PSRedstone/wiki/Functions#get-translatederrorcode)
 
+
+***
+
+# Get-RedstoneUserProfiles
+
+Simplify the looping through user profiles and user registries.
+
+## SYNTAX
+
+```
+Get-RedstoneUserProfiles [[-Redstone] <Redstone>] [-AllProfiles] [[-DomainSid] <String>]
+ [[-NotDomainSid] <String>] [-AddDefaultUser] [-IncludeUserRegKey]
+```
+
+## DESCRIPTION
+Simplify the looping through user profiles and user registries by calling this function that gets what you need quickly.
+
+Each user profile that is returned will contain information in the following hashtable:
+
+```powershell
+@{
+    Domain = 'CONTOSO'
+    Username = 'jsmith'
+    Path = [IO.DirectoryInfo] 'C:\Users\jsmith'
+    SID = 'S-1-5-21-1111111111-2222222222-3333333333-123456'
+    RegistryKey = [Microsoft.Win32.RegistryKey] 'HKEY_USERS\S-1-5-21-1111111111-2222222222-3333333333-123456'
+}
+```
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+foreach ($profilePath in (Get-UserProfiles)) { $profilePath }
+```
+
+## PARAMETERS
+
+### -Redstone
+Provide the redstone class variable so we don't have to create a new one for you.
+
+```yaml
+Type: Redstone
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AllProfiles
+Include all user profiles, including service accounts.
+Otherwise just [S-1-5-21 User Accounts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers#security-identifier-architecture) would be included.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DomainSid
+Filter for the provided Sid.
+If an `*` is not included at the end, it will be added.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NotDomainSid
+Filter out the provided Sid.
+If an `*` is not included at the end, it will be added.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AddDefaultUser
+Include the default User.
+Keep in mind, no Domain or SID information will be provided for the default user, and the username will be `DEFAULT`.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IncludeUserRegKey
+{{ Fill IncludeUserRegKey Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+## NOTES
+
+## RELATED LINKS
 
 ***
 
@@ -2952,6 +3477,121 @@ Ref:
 
 ***
 
+# Mount-RedstoneRegistryHive
+
+Mount a registry hive.
+
+## SYNTAX
+
+```
+Mount-RedstoneRegistryHive [[-FilePath] <FileInfo>] [[-Hive] <String>] [-DefaultUser] [-DoNotAutoDismount]
+```
+
+## DESCRIPTION
+Mount a hive to the registry.
+Return the destination in the registry where the hive was mounted.
+
+If the *DefaultUser* parameter is provided, then all other parameters are discarded.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+$hive = Mount-RegistryHive -DefaultUser
+```
+
+### EXAMPLE 2
+```
+$hive = Mount-RegistryHive -FilePath 'C:\Temp\NTUSER.DAT'
+```
+
+### EXAMPLE 3
+```
+$hive = Mount-RegistryHive -FilePath 'C:\Temp\NTUSER.DAT' -Hive 'HKEY_USERS\TEMP'
+```
+
+### EXAMPLE 4
+```
+$hive = Mount-RegistryHive -FilePath 'C:\Temp\NTUSER.DAT' -Hive 'HKEY_USERS\THING{0}'
+```
+
+## PARAMETERS
+
+### -FilePath
+The path to the hive file.
+
+If the *DefaultUser* parameter is provided, then this parameter is discarded.
+
+```yaml
+Type: System.IO.FileInfo
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Hive
+Registry location where to mount the hive.
+If `{0}` is provided, a formatter will provide some randomness to the location.
+
+If the *DefaultUser* parameter is provided, then this parameter is discarded.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: HKEY_USERS\TEMP{0}
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DefaultUser
+Optionally, provide just this switch to mount the Default User hive.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DoNotAutoDismount
+{{ Fill DoNotAutoDismount Description }}
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+`[Microsoft.Win32.RegistryKey]`
+## NOTES
+
+## RELATED LINKS
+
+***
+
 # Mount-RedstoneWim
 
 {{ Fill in the Synopsis }}
@@ -2960,7 +3600,7 @@ Ref:
 
 ```
 Mount-RedstoneWim [-ImagePath] <FileInfo> [[-MountPath] <DirectoryInfo>] [-ImageIndex <Int32>]
- [-LogFileF <FileInfo>] [<CommonParameters>]
+ [-DoNotAutoDismount] [-LogFileF <FileInfo>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -2977,8 +3617,23 @@ PS C:> {{ Add example code here }}
 
 ## PARAMETERS
 
+### -DoNotAutoDismount
+Do not auto-dismount when PowerShell exits.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ImageIndex
-{{ Fill ImageIndex Description }}
+Image index to mount.
 
 ```yaml
 Type: System.Int32
@@ -2993,7 +3648,7 @@ Accept wildcard characters: False
 ```
 
 ### -ImagePath
-Path to one or more locations.
+Path to the WIM file.
 
 ```yaml
 Type: System.IO.FileInfo
@@ -3003,12 +3658,12 @@ Aliases: PSPath
 Required: True
 Position: 0
 Default value: None
-Accept pipeline input: True (ByPropertyName, ByValue)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -LogFileF
-{{ Fill LogFileF Description }}
+Full path for the DISM log with {0} formatter to inject "DISM".
 
 ```yaml
 Type: System.IO.FileInfo
@@ -3023,7 +3678,7 @@ Accept wildcard characters: False
 ```
 
 ### -MountPath
-Path to one or more locations.
+Path the WIM will be mounted.
 
 ```yaml
 Type: System.IO.DirectoryInfo
@@ -3031,9 +3686,9 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 0
+Position: 1
 Default value: None
-Accept pipeline input: True (ByPropertyName, ByValue)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -3042,9 +3697,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.IO.FileInfo
-
-### System.IO.DirectoryInfo
+### None
 
 ## OUTPUTS
 `System.IO.DirectoryInfo`
@@ -3068,6 +3721,11 @@ New-RedstoneRedstone [-WhatIf] [-Confirm] [<CommonParameters>]
 ### SettingsJson
 ```
 New-RedstoneRedstone [-SettingsJson] <FileInfo> [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### Settings
+```
+New-RedstoneRedstone [-Settings] <PSObject> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ManuallyDefined
@@ -3096,6 +3754,21 @@ Path to the settings.json file.
 ```yaml
 Type: System.IO.FileInfo
 Parameter Sets: SettingsJson
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Settings
+Pre-existing settings variable.
+
+```yaml
+Type: System.Management.Automation.PSObject
+Parameter Sets: Settings
 Aliases:
 
 Required: True
@@ -3534,6 +4207,132 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ***
 
+# Set-RedstoneRegistryHiveItemProperty
+
+Run `Set-ItemProperty` on a mounted registry hive.
+
+## SYNTAX
+
+```
+Set-RedstoneRegistryHiveItemProperty [[-Hive] <RegistryKey>] [[-Key] <String>] [[-Value] <String>]
+ [[-Type] <String>] [[-Data] <Object>]
+```
+
+## DESCRIPTION
+Run `Set-ItemProperty` on a mounted registry hive.
+This process is non-trivial as it requires us to close handles after creating keys and do garbage cleanup when we're done.
+Doing these extra steps allows unloading/dismounting of the hive.
+Return the resulting ItemProperty.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+$result = Set-RegistryHiveItemProperty -Hive $hive -Key 'Policies\Microsoft\Windows\Personalization' -Value 'NoChangingSoundScheme' -Type 'String' -Data 1
+```
+
+Where `$hive` was created with:
+
+```powershell
+$hive = Mount-RegistryHive -DefaultUser
+```
+
+## PARAMETERS
+
+### -Hive
+The key object returned from `Mount-RegistryHive`.
+
+```yaml
+Type: Microsoft.Win32.RegistryKey
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Key
+Key path, within the hive, to edit.
+This will be concatinated with the hive.
+A leading `\\` will be stripped.
+
+If the `Hive` parameter is not provided, this should be the full Key.
+Do NOT use PSDrive references like `HKCU:` or `HKLM:`.
+Instead use normal registry paths, like `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft`.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Value
+Specifies the name of the property.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Type
+This is a dynamic parameter made available by the Registry provider.
+The Registry provider and this parameter are only available on Windows.
+
+A registry type (aka [RegistryValueKind](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-itemproperty#-type)) as expected when using `Set-ItemProperty`.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 4
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Data
+Specifies the value of the property.
+
+```yaml
+Type: System.Object
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 5
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+## INPUTS
+
+## OUTPUTS
+`[PSCustomObject]`
+## NOTES
+
+## RELATED LINKS
+
+***
+
 # Set-RedstoneRegsitryKeyPermissions
 
 
@@ -3776,6 +4575,123 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ## OUTPUTS
+## NOTES
+
+## RELATED LINKS
+
+***
+
+# Stop-RedstoneProcessTree
+
+Kill a process and all of its child processes.
+
+## SYNTAX
+
+### Process
+```
+Stop-RedstoneProcessTree [-InputObject] <PSObject> [-Force] [<CommonParameters>]
+```
+
+### ProcessId
+```
+Stop-RedstoneProcessTree [-Id] <Int32> [-Force] [<CommonParameters>]
+```
+
+### ProcessName
+```
+Stop-RedstoneProcessTree [-Name] <String> [-Force] [<CommonParameters>]
+```
+
+## DESCRIPTION
+Kill a process and all of its child processes.
+Returns any processes that failed to stop; returning nothing if everything stopped sucessfully.
+
+## EXAMPLES
+
+### EXAMPLE 1
+```
+$stillRunning = Get-Process 'overwolf' | Stop-ProcessTree -Force
+```
+
+### EXAMPLE 2
+```
+$stillRunning = Stop-ProcessTree -Id 12345 -Force
+```
+
+### EXAMPLE 3
+```
+$stillRunning = Stop-ProcessTree -Name 'overwolf' -Force
+```
+
+## PARAMETERS
+
+### -InputObject
+Provide a Process Object
+
+```yaml
+Type: System.Management.Automation.PSObject
+Parameter Sets: Process
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -Id
+Provide a Process ID
+
+```yaml
+Type: System.Int32
+Parameter Sets: ProcessId
+Aliases:
+
+Required: True
+Position: 1
+Default value: 0
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Name
+Provide a Process Name
+
+```yaml
+Type: System.String
+Parameter Sets: ProcessName
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Force
+Force the Stop-Process
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+## INPUTS
+
+## OUTPUTS
+`System.Diagnostics.Process`
 ## NOTES
 
 ## RELATED LINKS
